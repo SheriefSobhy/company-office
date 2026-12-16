@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-16T16:01:06Z",
+  "updated": "2026-12-16T17:43:43Z",
   "agents": [
     {
       "id": "ops",
       "name": "Ops Manager",
       "role": "Runs the company day",
-      "status": "working",
-      "task": "Planning",
-      "product": "Office"
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
     },
     {
       "id": "dev",
       "name": "Developer",
       "role": "Builds the apps",
-      "status": "done",
-      "task": "Finished",
-      "product": "Office"
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
     },
     {
       "id": "designer",
@@ -29,9 +29,9 @@
       "id": "qa",
       "name": "QA",
       "role": "Tests before merge",
-      "status": "done",
-      "task": "Finished",
-      "product": "Office"
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
     },
     {
       "id": "gamedesigner",

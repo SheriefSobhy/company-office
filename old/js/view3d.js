@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../../vendor/three.module.js';
 import { COLORS, makeLayout, deskPos, spotFor, Mover, shortName } from './layout.js';
 
 const SHIRTS = [0xe0736a, 0x6aa6e0, 0xb58be0, 0xe0b46a, 0x6ae0c4, 0xe06ab0];

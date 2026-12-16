@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DHS Interactive Office (2.5D)</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #1b1f27; --panel: rgba(20, 24, 32, 0.86); --text: #e8ecf3; --muted: #9aa4b5;
+    --line: rgba(255,255,255,0.1); --accent: #6ea8ff;
+    --working: #34d17a; --waiting: #ffcc33; --idle: #9aa0a8; --done: #4c8dff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+    font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+  #scene { position: fixed; inset: 0; }
+  #hud { position: fixed; top: 12px; left: 12px; width: 280px; max-height: calc(100% - 24px); overflow: auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; backdrop-filter: blur(6px); }
+  #hud h1 { font-size: 16px; margin: 0 0 2px; }
+  #conn { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  #conn i { width: 8px; height: 8px; border-radius: 50%; background: #e05656; display: inline-block; }
+  #conn.ok i { background: var(--working); }
+  button { margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #2a3345; color: var(--text); font: inherit; cursor: pointer; }
+  button:hover { background: #34405a; }
+  button.on { background: #3d5b2f; border-color: #5d8c47; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 12px 0 8px; color: var(--muted); font-size: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; flex: none; }
+  .working { background: var(--working); box-shadow: 0 0 6px var(--working); }
+  .waiting { background: var(--waiting); box-shadow: 0 0 6px var(--waiting); }
+  .idle { background: var(--idle); }
+  .done { background: var(--done); box-shadow: 0 0 6px var(--done); }
+  #list { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+  .agent { display: flex; align-items: center; padding: 6px 4px; border-radius: 6px; cursor: pointer; gap: 2px; }
+  .agent:hover { background: rgba(255,255,255,0.06); }
+  .agent .meta { min-width: 0; flex: 1; }
+  .agent .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .agent .task { color: #cfd6e4; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .agent .task:empty { display: none; }
+  .agent .sub { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { color: var(--muted); font-size: 12px; padding: 6px 2px; }
+  .label { pointer-events: none; transform: translateY(-4px); display: flex; flex-direction: column; align-items: center; }
+  .label .tag { display: flex; align-items: center; background: rgba(15,18,25,0.85); color: #fff; padding: 3px 8px;
+    border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.15); }
+  .label .tool { margin-top: 2px; font-size: 10px; color: #cfd6e4; background: rgba(15,18,25,0.7); padding: 1px 6px; border-radius: 8px; }
+  .label .tool { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .label .tool:empty { display: none; }
+  #help { position: fixed; right: 12px; bottom: 12px; color: var(--muted); font-size: 11px; background: var(--panel);
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
+  #hud .top { display: flex; align-items: center; gap: 8px; }
+  #hud .top .ttl { flex: 1; min-width: 0; }
+  #toggle { margin: 0; width: 44px; height: 44px; flex: none; font-size: 18px; padding: 0; }
+  #hud.min { overflow: hidden; }
+  #hud.min .body { display: none; }
+  .home { color: var(--muted); font-size: 12px; text-decoration: none; }
+  .agent { min-height: 40px; }
+  button { min-height: 40px; }
+  html, body { overscroll-behavior: none; }
+  #scene canvas { touch-action: none; }
+  @media (max-width: 600px) {
+    #hud { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 52%; border-radius: 14px 14px 0 0; border-bottom: 0;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+    #hud.min { max-height: none; }
+    #help { display: none; }
+    .label .tag { font-size: 10px; padding: 2px 6px; }
+    .label .tool { font-size: 9px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.js"
+} }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<div id="hud">
+  <div class="top">
+    <div class="ttl">
+      <h1>DHS Interactive Office</h1>
+      <div id="conn"><i></i><span>Company mode, loading…</span></div>
+    </div>
+    <button id="toggle" type="button" aria-label="Show or hide the list" aria-expanded="true">&#9662;</button>
+  </div>
+  <div class="body">
+  <button id="demoBtn" type="button">Start demo mode</button>
+  <div class="legend">
+    <span><span class="dot working"></span>working · desk</span>
+    <span><span class="dot waiting"></span>waiting · hand up</span>
+    <span><span class="dot idle"></span>idle · coffee</span>
+    <span><span class="dot done"></span>done · lounge</span>
+  </div>
+  <div id="list"></div>
+  <a class="home" href="../">&larr; Back to start</a>
+  </div>
+</div>
+<div id="help">Drag to orbit · right-drag to pan · scroll or pinch to zoom · click an agent in the list to focus</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
+
+// ---------------------------------------------------------------- renderer
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none' });
+host.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1f27);
+scene.fog = new THREE.Fog(0x1b1f27, 70, 130);
+
+const portrait = () => innerWidth / innerHeight < 0.9;
+const camera = new THREE.PerspectiveCamera(portrait() ? 55 : 45, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(4, 15, 18);
+if (portrait()) camera.position.set(40, 40, 0);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, portrait() ? 0 : -1);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.47;
+controls.minDistance = 5;
+controls.maxDistance = 70;
+controls.update();
+
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 0.9));
+const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
+sun.position.set(10, 22, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 16, bottom: -16, near: 1, far: 60 });
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = portrait() ? 55 : 45;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------------------------------------------------------------- helpers
+const matCache = new Map();
+function mat(color, extra = {}) {
+  const key = color + JSON.stringify(extra);
+  if (!matCache.has(key)) matCache.set(key, new THREE.MeshStandardMaterial({ color, roughness: 0.8, flatShading: true, ...extra }));
+  return matCache.get(key);
+}
+function mesh(geo, material, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(geo, typeof material === 'number' ? mat(material) : material);
+  m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
+const cyl = (rt, rb, h, c, x, y, z, p, seg = 12) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, p);
+
+// ---------------------------------------------------------------- layout
+// Floor x: -15..15, z: -10..10. Desks on the left, lounge back-right, coffee front-right.
+// Characters move along "lanes" (horizontal z lines) joined by a corridor at HUB_X.
+const HUB_X = 1.5;
+const LANE_A = -5, LANE_B = 0.5, LANE_C = 4, LANE_D = 8.6; // row A + lounge, row B, coffee, row C
+const LANES = [LANE_A, LANE_B, LANE_C, LANE_D];
+const nearestLane = (z) => LANES.reduce((a, b) => (Math.abs(b - z) < Math.abs(a - z) ? b : a));
+const v = (x, z) => new THREE.Vector3(x, 0, z);
+const face = (dx, dz) => Math.atan2(dx, dz);
+
+// Floor, zones, walls
+box(30, 0.2, 20, 0xb9ad9a, 0, -0.1, 0);
+box(14.5, 0.02, 19, 0x8f99a6, -7.25, 0.01, 0);                 // office carpet
+box(11, 0.02, 7.8, 0x6d5b8c, 9.5, 0.01, -5.9);                    // lounge rug
+box(11, 0.02, 7, 0xd8d3c7, 9.5, 0.01, 6.4);                       // coffee tiles
+box(30, 3.2, 0.3, 0xe7e2d8, 0, 1.6, -10.15);                      // back wall
+box(0.3, 3.2, 20, 0xded8cc, -15.15, 1.6, 0);                      // left wall
+box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);                       // right wall
+for (let x = -12; x <= 12; x += 6) {                              // windows
+  box(4, 1.4, 0.05, mat(0xa9d4ff, { emissive: 0x6b9ccc, emissiveIntensity: 0.6 }), x, 1.9, -9.98);
+}
+
+// Desks: 3 rows x 4 = 12 (one fixed desk per company agent)
+const DESK_XS = [-12, -9, -6, -3];
+const ROWS = [{ deskZ: -7.6, chairZ: -6.5, lane: LANE_A }, { deskZ: -2.1, chairZ: -1.0, lane: LANE_B }, { deskZ: 5.0, chairZ: 6.1, lane: LANE_D }];
+const desks = [];
+for (const row of ROWS) for (const x of DESK_XS) desks.push(makeDesk(x, row));
+
+function makeDesk(x, row) {
+  const g = new THREE.Group(); scene.add(g);
+  const z = row.deskZ;
+  box(1.9, 0.07, 0.95, 0xc9a26b, x, 0.75, z, g);
+  for (const [dx, dz] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) box(0.06, 0.74, 0.06, 0x444444, x + dx, 0.37, z + dz, g);
+  // computer
+  box(0.08, 0.3, 0.08, 0x2b2b2b, x, 0.93, z - 0.25, g);
+  box(0.35, 0.03, 0.22, 0x2b2b2b, x, 0.79, z - 0.25, g);
+  box(0.95, 0.58, 0.05, 0x1d1d1d, x, 1.32, z - 0.28, g);
+  const screenMat = new THREE.MeshStandardMaterial({ color: 0x0a0f18, emissive: 0x000000, roughness: 0.4 });
+  const screen = mesh(new THREE.PlaneGeometry(0.86, 0.5), screenMat, x, 1.32, z - 0.25, g);
+  box(0.6, 0.03, 0.2, 0x333333, x, 0.8, z + 0.12, g);              // keyboard
+  box(0.1, 0.03, 0.14, 0x333333, x + 0.45, 0.8, z + 0.14, g);      // mouse
+  cyl(0.05, 0.05, 0.1, 0xffffff, x - 0.7, 0.84, z + 0.1, g);       // mug
+  // chair
+  const cz = row.chairZ;
+  box(0.55, 0.08, 0.55, 0x2d3a55, x, 0.45, cz, g);
+  box(0.55, 0.6, 0.08, 0x2d3a55, x, 0.8, cz + 0.3, g);
+  cyl(0.04, 0.04, 0.4, 0x555555, x, 0.22, cz, g);
+  cyl(0.3, 0.3, 0.04, 0x555555, x, 0.03, cz, g, 5);
+  if (x === DESK_XS[0]) cyl(0.22, 0.18, 0.5, 0x8a5a3b, x - 1.6, 0.25, z, g); // plant pot at row start
+  if (x === DESK_XS[0]) mesh(new THREE.IcosahedronGeometry(0.45, 0), 0x3f8f4a, x - 1.6, 0.85, z, g);
+  const desk = {
+    screenMat, owner: null,
+    seat: { pos: v(x, cz), facing: Math.PI, pose: 'sit', lane: row.lane, approach: [v(x + 1, cz)] },
+    stand: { pos: v(x + 1, cz), facing: 0, pose: 'wave', lane: row.lane, approach: [] },
+  };
+  desk.seat.desk = desk.stand.desk = desk;
+  return desk;
+}
+
+// Whiteboard + plants on the left side
+box(0.06, 1.3, 3.2, 0xffffff, -14.95, 1.6, 3.5);
+box(0.08, 1.4, 3.3, 0x777777, -14.98, 1.6, 3.5);
+for (const [x, z] of [[-13.8, 9.2], [0.5, -9], [3.2, 9]]) {
+  cyl(0.25, 0.2, 0.55, 0x8a5a3b, x, 0.27, z);
+  mesh(new THREE.IcosahedronGeometry(0.55, 0), 0x3f8f4a, x, 0.95, z);
+}
+
+// Lounge: back sofa (3 seats), front sofa (3 seats), 2 armchairs, TV
+const loungeSpots = [];
+function sofa(cx, cz, seats, facing, color) {
+  const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = facing; scene.add(g);
+  const w = seats * 0.75 + 0.5;
+  box(w, 0.42, 0.85, color, 0, 0.21, 0, g);          // base
+  box(w, 0.6, 0.22, color, 0, 0.6, -0.36, g);       // back
+  box(0.22, 0.3, 0.85, color, -w / 2 + 0.11, 0.55, 0, g);
+  box(0.22, 0.3, 0.85, color, w / 2 - 0.11, 0.55, 0, g);
+  for (let i = 0; i < seats; i++) {
+    const local = new THREE.Vector3((i - (seats - 1) / 2) * 0.78, 0, 0.12);
+    local.applyAxisAngle(new THREE.Vector3(0, 1, 0), facing);
+    loungeSpots.push({ pos: v(cx + local.x, cz + local.z), facing, pose: 'lounge', lane: LANE_A, approach: [] });
+  }
+}
+sofa(8.5, -8.8, 3, 0, 0x4e6fa8);
+sofa(8.5, -2.4, 3, Math.PI, 0x4e6fa8);
+sofa(13.2, -7.1, 1, -Math.PI / 2, 0xa8644e);
+sofa(13.2, -3.6, 1, -Math.PI / 2, 0xa8644e);
+box(0.08, 1.2, 2, 0x111111, 15.0, 1.7, -5.4);                     // TV
+box(0.02, 1.05, 1.85, mat(0x2a4a7a, { emissive: 0x23406e, emissiveIntensity: 0.8 }), 14.95, 1.7, -5.4);
+cyl(0.35, 0.35, 0.05, 0xc9a26b, 5.0, 0.55, -8.8);                 // side table
+cyl(0.05, 0.05, 0.5, 0x444444, 5.0, 0.27, -8.8);
+const lamp = cyl(0.2, 0.3, 0.3, mat(0xfff1c2, { emissive: 0xffd27a, emissiveIntensity: 0.7 }), 5.0, 0.75, -8.8);
+
+// Coffee area: counter + machine + fridge + high table + water cooler
+const coffeeSpots = [];
+box(0.9, 1.0, 6, 0x6f4e37, 14.4, 0.5, 6);
+box(1.0, 0.06, 6.1, 0xeeeeee, 14.4, 1.03, 6);
+box(0.5, 0.6, 0.45, 0x222222, 14.5, 1.36, 4.6);                   // coffee machine
+box(0.12, 0.12, 0.1, mat(0xff4422, { emissive: 0xff2200 }), 14.2, 1.5, 4.6);
+box(0.5, 0.45, 0.45, 0xb0b0b0, 14.5, 1.28, 6.2);                  // microwave
+for (let i = 0; i < 4; i++) cyl(0.05, 0.05, 0.1, [0xffffff, 0xe85d5d, 0x5d9be8, 0xf0c040][i], 14.3, 1.11, 7.2 + i * 0.18);
+box(0.9, 2.0, 0.8, 0xdddddd, 14.4, 1.0, 9.4);                     // fridge
+cyl(0.5, 0.5, 0.05, 0xc9a26b, 8.5, 1.05, 6.6);                    // high table
+cyl(0.06, 0.06, 1.0, 0x444444, 8.5, 0.5, 6.6);
+cyl(0.3, 0.3, 0.04, 0x444444, 8.5, 0.02, 6.6);
+cyl(0.22, 0.22, 0.9, 0x5d9be8, 5.0, 0.45, 8.8);                   // water cooler
+cyl(0.2, 0.2, 0.45, mat(0xbfe3ff, { transparent: true, opacity: 0.7 }), 5.0, 1.12, 8.8);
+for (const z of [4.4, 6.0, 7.6]) coffeeSpots.push({ pos: v(13.3, z), facing: Math.PI / 2, pose: 'coffee', lane: LANE_C, approach: [] });
+coffeeSpots.push({ pos: v(7.7, 6.6), facing: face(1, 0), pose: 'coffee', lane: LANE_C, approach: [] });
+coffeeSpots.push({ pos: v(9.3, 6.6), facing: face(-1, 0), pose: 'coffee', lane: LANE_C, approach: [] });
+coffeeSpots.push({ pos: v(8.5, 5.7), facing: 0, pose: 'coffee', lane: LANE_C, approach: [] });
+coffeeSpots.push({ pos: v(5.0, 7.9), facing: 0, pose: 'coffee', lane: LANE_C, approach: [] });
+
+// ---------------------------------------------------------------- characters
+const STATUS_COLORS = { working: 0x34d17a, waiting: 0xffcc33, idle: 0x9aa0a8, done: 0x4c8dff };
+const SHIRTS = [0xe0604f, 0x4f9de0, 0x9b59b6, 0xe0a84f, 0x2bb3a0, 0xd94f8a, 0x7f8c3a, 0x5a6fd6];
+const SKINS = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac];
+const HAIRS = [0x2b1d14, 0x5a3a1a, 0x111111, 0xb8860b, 0x7a2e1a];
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+
+class Agent {
+  constructor(session) {
+    this.id = session.id;
+    const h = hash(this.id);
+    const shirt = SHIRTS[h % SHIRTS.length], skin = SKINS[(h >> 3) % SKINS.length];
+    const hair = HAIRS[(h >> 6) % HAIRS.length], pants = 0x2f3542;
+    this.phase = (h % 1000) / 160;
+
+    this.root = new THREE.Group();
+    this.body = new THREE.Group(); this.root.add(this.body);
+    const b = this.body;
+    box(0.4, 0.2, 0.24, pants, 0, 0.92, 0, b);                       // pelvis
+    this.torso = box(0.44, 0.52, 0.26, shirt, 0, 1.27, 0, b);
+    this.head = new THREE.Group(); this.head.position.set(0, 1.55, 0); b.add(this.head);
+    box(0.12, 0.08, 0.12, skin, 0, 0.03, 0, this.head);               // neck
+    box(0.32, 0.32, 0.3, skin, 0, 0.22, 0, this.head);
+    box(0.34, 0.1, 0.32, hair, 0, 0.41, -0.01, this.head);
+    box(0.34, 0.2, 0.08, hair, 0, 0.3, -0.13, this.head);
+    box(0.05, 0.05, 0.02, 0x222222, -0.08, 0.24, 0.155, this.head);   // eyes face +z
+    box(0.05, 0.05, 0.02, 0x222222, 0.08, 0.24, 0.155, this.head);
+    const limb = (x, y, len, w, color, endColor) => {
+      const pivot = new THREE.Group(); pivot.position.set(x, y, 0); b.add(pivot);
+      box(w, len, w, color, 0, -len / 2, 0, pivot);
+      box(w * 0.95, 0.1, w * 0.95, endColor, 0, -len - 0.04, 0, pivot);
+      return pivot;
+    };
+    this.lArm = limb(0.29, 1.48, 0.52, 0.12, shirt, skin);
+    this.rArm = limb(-0.29, 1.48, 0.52, 0.12, shirt, skin);
+    const leg = (x) => {
+      const thigh = new THREE.Group(); thigh.position.set(x, 0.86, 0); b.add(thigh);
+      box(0.16, 0.42, 0.17, pants, 0, -0.21, 0, thigh);
+      const shin = new THREE.Group(); shin.position.set(0, -0.42, 0); thigh.add(shin);
+      box(0.15, 0.4, 0.16, pants, 0, -0.2, 0, shin);
+      box(0.16, 0.08, 0.26, 0x1a1a1a, 0, -0.42, 0.05, shin);
+      return { thigh, shin };
+    };
+    this.lLeg = leg(0.11); this.rLeg = leg(-0.11);
+    this.cup = cyl(0.05, 0.045, 0.11, 0xffffff, 0, -0.62, 0.06, this.lArm);
+    this.cup.visible = false;
+
+    const lightMat = new THREE.MeshBasicMaterial({ color: 0x34d17a });
+    this.light = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), lightMat);
+    this.light.position.set(0, 2.15, 0); b.add(this.light);
+    this.halo = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0x34d17a, transparent: true, opacity: 0.3, depthWrite: false }));
+    this.light.add(this.halo);
+
+    this.labelEl = document.createElement('div');
+    this.labelEl.className = 'label';
+    this.labelEl.innerHTML = '<div class="tag"><span class="dot"></span><span class="nm"></span></div><div class="tool"></div>';
+    this.label = new CSS2DObject(this.labelEl);
+    this.label.position.set(0, 2.45, 0); b.add(this.label);
+
+    this.pose = {}; // current joint values, blended toward targets
+    this.path = []; this.spot = null; this.atSpot = false; this.status = null; this.desk = null;
+    scene.add(this.root);
+  }
+
+  setInfo(session, displayName) {
+    this.session = session;
+    this.labelEl.querySelector('.nm').textContent = displayName;
+    this.labelEl.querySelector('.dot').className = 'dot ' + session.status;
+    this.labelEl.querySelector('.tool').textContent = session.task && session.status !== 'idle' ? session.task : '';
+    const c = STATUS_COLORS[session.status] ?? STATUS_COLORS.idle;
+    this.light.material.color.setHex(c);
+    this.halo.material.color.setHex(c);
+  }
+
+  goTo(spot) {
+    if (spot === this.spot) return;
+    const P = this.root.position.clone();
+    const pts = [];
+    let laneFrom, sx;
+    if (this.atSpot && this.spot && this.spot.desk && this.spot.desk === spot.desk) {
+      // Seat <-> raise-hand spot at the same desk: just step aside / sit back down.
+      this.path = [spot.pos.clone()]; this.spot = spot; this.atSpot = false;
+      return;
+    }
+    if (this.atSpot && this.spot) {
+      pts.push(...[...this.spot.approach].reverse());
+      laneFrom = this.spot.lane;
+    } else {
+      laneFrom = nearestLane(P.z);
+    }
+    sx = (pts.length ? pts[pts.length - 1] : P).x;
+    pts.push(v(sx, laneFrom));
+    if (laneFrom !== spot.lane) pts.push(v(HUB_X, laneFrom), v(HUB_X, spot.lane));
+    const tx = (spot.approach[0] || spot.pos).x;
+    pts.push(v(tx, spot.lane), ...spot.approach, spot.pos.clone());
+    this.path = pts.filter((p, i) => p.distanceTo(i ? pts[i - 1] : P) > 0.01);
+    this.spot = spot; this.atSpot = false;
+  }
+
+  placeAt(spot) { this.root.position.copy(spot.pos); this.root.rotation.y = spot.facing; this.spot = spot; this.atSpot = true; this.path = []; }
+
+  update(dt, t) {
+    const walking = this.path.length > 0;
+    const seated = (this.pose.bodyY ?? 0) < -0.15;
+    let poseName;
+    if (walking && seated) poseName = 'stand';           // stand up before walking off
+    else if (walking) {
+      poseName = 'walk';
+      const target = this.path[0];
+      const pos = this.root.position;
+      const d = target.clone().sub(pos);
+      const dist = d.length(), step = 3 * dt;
+      if (dist > 0.001) turnToward(this.root, Math.atan2(d.x, d.z), dt * 10);
+      if (dist <= step) { pos.copy(target); this.path.shift(); if (!this.path.length) this.atSpot = true; }
+      else pos.addScaledVector(d.normalize(), step);
+    } else {
+      const p = this.spot ? this.spot.pose : 'stand';
+      const facing = this.spot ? this.spot.facing : this.root.rotation.y;
+      const err = Math.abs(angleDiff(facing, this.root.rotation.y));
+      turnToward(this.root, facing, dt * 8);
+      poseName = err > 0.35 && (p === 'sit' || p === 'lounge') ? 'stand' : p; // sit once facing the seat
+    }
+    this.cup.visible = poseName === 'coffee';
+    const target = POSES[poseName](t + this.phase);
+    const k = 1 - Math.exp(-dt * 9);
+    for (const key in target) this.pose[key] = (this.pose[key] ?? target[key]) + (target[key] - (this.pose[key] ?? target[key])) * k;
+    const P = this.pose;
+    this.body.position.y = P.bodyY; this.body.position.z = P.bodyZ; this.body.rotation.x = P.lean;
+    this.lArm.rotation.set(P.lArmX, 0, P.lArmZ); this.rArm.rotation.set(P.rArmX, 0, P.rArmZ);
+    this.lLeg.thigh.rotation.x = P.lThigh; this.rLeg.thigh.rotation.x = P.rThigh;
+    this.lLeg.shin.rotation.x = P.lShin; this.rLeg.shin.rotation.x = P.rShin;
+    this.head.rotation.set(P.headX, P.headY, 0);
+    this.halo.scale.setScalar(1 + 0.25 * Math.sin(t * 4 + this.phase));
+  }
+
+  dispose() {
+    scene.remove(this.root);
+    this.label.removeFromParent();
+    this.labelEl.remove();
+  }
+}
+
+function angleDiff(a, b) { let d = (a - b) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; }
+function turnToward(obj, angle, k) { obj.rotation.y += angleDiff(angle, obj.rotation.y) * Math.min(1, k); }
+
+// Joint angles per pose. Arm/leg pivots hang down; negative X rotation swings them forward.
+const base = { bodyY: 0, bodyZ: 0, lean: 0, lArmX: 0, rArmX: 0, lArmZ: 0.06, rArmZ: -0.06, lThigh: 0, rThigh: 0, lShin: 0, rShin: 0, headX: 0, headY: 0 };
+const SEAT_Y = -0.36;
+const POSES = {
+  stand: (t) => ({ ...base, bodyY: Math.sin(t * 2) * 0.006 }),
+  walk: (t) => {
+    const s = Math.sin(t * 9);
+    return { ...base, bodyY: Math.abs(Math.cos(t * 9)) * 0.04, lThigh: s * 0.55, rThigh: -s * 0.55,
+      lShin: Math.max(0, -s) * 0.7, rShin: Math.max(0, s) * 0.7, lArmX: -s * 0.5, rArmX: s * 0.5 };
+  },
+  sit: (t) => {
+    const a = Math.sin(t * 22) * 0.07, b = Math.sin(t * 22 + 1.7) * 0.07;
+    return { ...base, bodyY: SEAT_Y, bodyZ: 0, lean: 0.06, lThigh: -Math.PI / 2, rThigh: -Math.PI / 2, lShin: Math.PI / 2, rShin: Math.PI / 2,
+      lArmX: -1.15 + a, rArmX: -1.15 + b, lArmZ: -0.12, rArmZ: 0.12, headX: 0.15 + Math.sin(t * 1.3) * 0.03, headY: Math.sin(t * 0.7) * 0.1 };
+  },
+  wave: (t) => ({ ...base, bodyY: Math.sin(t * 3) * 0.01, rArmX: -Math.PI + 0.1, rArmZ: Math.sin(t * 7) * 0.35, headX: -0.1, headY: Math.sin(t * 1.5) * 0.15 }),
+  coffee: (t) => {
+    const sip = Math.max(0, Math.sin(t * 0.8)) ** 8;
+    return { ...base, bodyY: Math.sin(t * 2) * 0.006, lArmX: -0.75 - sip * 1.3, lArmZ: -0.45 + sip * 0.2, headX: -sip * 0.25, headY: Math.sin(t * 0.5) * 0.3 };
+  },
+  lounge: (t) => ({ ...base, bodyY: SEAT_Y + 0.02, bodyZ: -0.05, lean: -0.22, lThigh: -Math.PI / 2 + 0.1, rThigh: -Math.PI / 2 + 0.1,
+    lShin: Math.PI / 2 - 0.25, rShin: Math.PI / 2 - 0.25, lArmX: -0.5, rArmX: -0.5, lArmZ: 0.15, rArmZ: -0.15,
+    headX: -0.1 + Math.sin(t * 0.9) * 0.05, headY: Math.sin(t * 0.4) * 0.25 }),
+};
+
+// ---------------------------------------------------------------- spot assignment
+const FIXED_IDS = ['ops', 'dev', 'designer', 'qa', 'gamedesigner', 'planner', 'researcher', 'growth', 'techartist', 'animfeel', 'audio', 'perf'];
+const agents = new Map();
+const taken = new Map(); // spot -> agent id
+
+function claim(agent, list, fallbackCenter) {
+  for (const s of list) if (taken.get(s) === agent.id) return s;
+  const free = list.find((s) => !taken.has(s));
+  if (free) return free;
+  // Office is full: improvise a standing spot near the zone.
+  const r = 1 + Math.random() * 1.5, a = Math.random() * Math.PI * 2;
+  return { pos: v(fallbackCenter.x + Math.cos(a) * r, fallbackCenter.z + Math.sin(a) * r), facing: Math.random() * 6, pose: 'stand', lane: fallbackCenter.lane, approach: [], temp: true };
+}
+
+function assignDesk(agent) {
+  if (agent.desk) return agent.desk;
+  const fi = FIXED_IDS.indexOf(agent.id);
+  agent.desk = (fi >= 0 && desks[fi]) || desks.find((d) => !d.owner) || desks[agents.size % desks.length];
+  if (!agent.desk.owner) agent.desk.owner = agent.id;
+  return agent.desk;
+}
+
+function spotFor(agent, status) {
+  const desk = assignDesk(agent);
+  switch (status) {
+    case 'working': return desk.seat;
+    case 'waiting': return desk.stand;
+    case 'done': return claim(agent, loungeSpots, { x: 9, z: -5.6, lane: LANE_A });
+    default: return claim(agent, coffeeSpots, { x: 10, z: 7.5, lane: LANE_C });
+  }
+}
+
+function setSpot(agent, spot, instant) {
+  for (const [s, id] of taken) if (id === agent.id) taken.delete(s);
+  if (!spot.temp) taken.set(spot, agent.id);
+  if (instant) agent.placeAt(spot); else agent.goTo(spot);
+}
+
+// ---------------------------------------------------------------- sessions -> scene
+let liveSessions = [], demoOn = false, demoSessions = [], lastUpdated = null;
+const orderOf = (s) => { const i = FIXED_IDS.indexOf(s.id); return i < 0 ? 100 : i; };
+
+function render() {
+  const all = (demoOn ? demoSessions : liveSessions).slice().sort((a, b) => orderOf(a) - orderOf(b));
+  const sessions = all.slice(0, 12); // 12 desks = 12 characters in the office
+  const ids = new Set(sessions.map((s) => s.id));
+  for (const [id, a] of agents) {
+    if (ids.has(id)) continue;
+    for (const [s, owner] of taken) if (owner === id) taken.delete(s);
+    if (a.desk && a.desk.owner === id) a.desk.owner = null;
+    a.dispose(); agents.delete(id);
+  }
+  for (const s of sessions) {
+    let a = agents.get(s.id), fresh = false;
+    if (!a) { a = new Agent(s); agents.set(s.id, a); fresh = true; }
+    a.setInfo(s, displayName(s));
+    if (fresh || a.status !== s.status) {
+      a.status = s.status;
+      const spot = spotFor(a, s.status);
+      if (fresh) {
+        // Walk in from the entrance, unless the page just loaded.
+        if (firstRender) setSpot(a, spot, true);
+        else { a.placeAt({ pos: v(HUB_X, 9.5), facing: Math.PI, pose: 'stand', lane: LANE_C, approach: [] }); a.atSpot = false; setSpot(a, spot, false); }
+      } else setSpot(a, spot, false);
+    }
+  }
+  if (sessions.length) firstRender = false;
+  for (const d of desks) {
+    const owner = d.owner && agents.get(d.owner);
+    const on = owner && owner.status === 'working';
+    d.screenMat.emissive.setHex(on ? 0x2f7bd6 : owner ? 0x0c1f38 : 0x000000);
+  }
+  renderList(all);
+}
+let firstRender = true;
+
+const listEl = document.getElementById('list');
+const displayName = (s) => s.name || s.id;
+const lineOf = (s) => [s.task, s.product && s.product !== '-' ? s.product : ''].filter(Boolean).join(' · ');
+function renderList(sessions) {
+  if (!sessions.length) {
+    listEl.innerHTML = `<div class="empty">${demoOn ? 'Starting demo…' : 'No data yet.'}</div>`;
+    return;
+  }
+  listEl.innerHTML = '';
+  for (const s of sessions) {
+    const row = document.createElement('div');
+    row.className = 'agent';
+    row.innerHTML = `<span class="dot ${s.status}"></span><div class="meta"><div class="name"><span class="nm"></span></div><div class="task"></div><div class="sub"></div></div>`;
+    row.querySelector('.nm').textContent = displayName(s);
+    row.querySelector('.task').textContent = lineOf(s);
+    row.querySelector('.sub').textContent = [s.status, s.role].filter(Boolean).join(' · ');
+    row.title = [s.role, lineOf(s)].filter(Boolean).join('\n');
+    row.onclick = () => { focusId = s.id; };
+    listEl.appendChild(row);
+  }
+}
+
+// ---------------------------------------------------------------- company data (polling)
+const connEl = document.getElementById('conn');
+function setConn(ok, text) { connEl.className = ok ? 'ok' : ''; connEl.querySelector('span').textContent = text; }
+const STATUSES = ['working', 'waiting', 'idle', 'done'];
+function showStamp() {
+  if (demoOn) return setConn(true, 'Demo mode, fake data');
+  if (!lastUpdated) return;
+  const d = new Date(lastUpdated);
+  const t = isNaN(d) ? String(lastUpdated) : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  setConn(true, 'Company mode, last update ' + t);
+}
+async function poll() {
+  try {
+    const r = await fetch('../data/office.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    liveSessions = (data.agents || []).filter((a) => a && a.id).map((a) => ({ ...a, status: STATUSES.includes(a.status) ? a.status : 'idle' }));
+    lastUpdated = data.updated || '';
+    if (!demoOn) { showStamp(); render(); }
+  } catch (e) { if (!demoOn) setConn(false, 'Company mode, cannot load data'); }
+}
+poll();
+setInterval(poll, 20000);
+
+// ---------------------------------------------------------------- demo mode
+const DEMO = [['ops', 'Ops Manager'], ['dev', 'Developer'], ['designer', 'Designer'], ['qa', 'QA'], ['gamedesigner', 'Game Designer'],
+  ['planner', 'Product Planner'], ['researcher', 'Market Researcher'], ['growth', 'Growth Manager'], ['techartist', 'Technical Artist'],
+  ['animfeel', 'Animation and Feel'], ['audio', 'Audio Designer'], ['perf', 'Performance Engineer']];
+const DEMO_TASKS = ['Planning', 'Building', 'Testing', 'Writing a plan', 'Checking speed'];
+let demoTimers = [];
+const demoBtn = document.getElementById('demoBtn');
+
+function demoTick(i) {
+  const s = demoSessions[i];
+  const roll = Math.random();
+  let next = roll < 0.5 ? 'working' : roll < 0.68 ? 'waiting' : roll < 0.84 ? 'idle' : 'done';
+  if (next === s.status) next = STATUSES[(STATUSES.indexOf(next) + 1 + Math.floor(Math.random() * 3)) % 4];
+  s.status = next;
+  s.task = next === 'idle' ? 'No task' : DEMO_TASKS[Math.floor(Math.random() * DEMO_TASKS.length)];
+  render();
+  demoTimers[i] = setTimeout(() => demoTick(i), 5000 + Math.random() * 6000);
+}
+
+function startDemo() {
+  demoOn = true;
+  demoSessions = DEMO.map(([id, name], i) => ({ id, name, role: 'Demo', product: 'App ' + (1 + (i % 3)), task: DEMO_TASKS[i % DEMO_TASKS.length], status: STATUSES[i % 4] }));
+  render(); showStamp();
+  demoTimers = demoSessions.map((_, i) => setTimeout(() => demoTick(i), 2500 + i * 1000));
+  demoBtn.textContent = 'Stop demo mode'; demoBtn.classList.add('on');
+}
+function stopDemo() {
+  demoOn = false; demoTimers.forEach(clearTimeout); demoTimers = [];
+  demoBtn.textContent = 'Start demo mode'; demoBtn.classList.remove('on');
+  showStamp(); render();
+}
+demoBtn.onclick = () => (demoOn ? stopDemo() : startDemo());
+if (new URLSearchParams(location.search).has('demo')) startDemo();
+
+// ---------------------------------------------------------------- list panel (collapsible)
+const hud = document.getElementById('hud'), toggle = document.getElementById('toggle');
+function setMin(min) { hud.classList.toggle('min', min); toggle.setAttribute('aria-expanded', String(!min)); toggle.innerHTML = min ? '&#9652;' : '&#9662;'; }
+toggle.onclick = () => setMin(!hud.classList.contains('min'));
+setMin(matchMedia('(max-width: 600px)').matches);
+
+// ---------------------------------------------------------------- loop
+let focusId = null;
+const clock = new THREE.Clock();
+renderer.domElement.addEventListener('pointerdown', () => { focusId = null; });
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  for (const a of agents.values()) a.update(dt, t);
+  lamp.material.emissiveIntensity = 0.6 + Math.sin(t * 0.5) * 0.05;
+  const f = focusId && agents.get(focusId);
+  if (f) {
+    const goal = f.root.position.clone().setY(1);
+    const delta = goal.clone().sub(controls.target).multiplyScalar(Math.min(1, dt * 4));
+    controls.target.add(delta); camera.position.add(delta);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+});
+window.__agentOffice = { agents, startDemo, stopDemo, camera, controls }; // handy for debugging in DevTools
+</script>
+</body>
+</html>

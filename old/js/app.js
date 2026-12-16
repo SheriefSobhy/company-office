@@ -46,7 +46,7 @@ function apply(data) {
 async function load() {
   if (demo) return;
   try {
-    const r = await fetch('data/office.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('../data/office.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error(r.status);
     apply(await r.json()); $('upd').classList.remove('bad');
   } catch (e) { $('upd').classList.add('bad'); $('upd').textContent = 'Last update: cannot load office.json'; }
@@ -94,7 +94,7 @@ function init() {
   const q = params.get('view');
   const start = (q === '2d' || q === '3d') ? q : (saved === '3d' ? '3d' : '2d');
   load().then(async () => {
-    if (demo) { const r = await fetch('data/office.json?t=' + Date.now(), { cache: 'no-store' }); apply(await r.json()); setInterval(demoStep, 4000); }
+    if (demo) { const r = await fetch('../data/office.json?t=' + Date.now(), { cache: 'no-store' }); apply(await r.json()); setInterval(demoStep, 4000); }
     setMode(start);
   });
   setInterval(load, 20000);

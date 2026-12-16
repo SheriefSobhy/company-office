@@ -2,7 +2,12 @@
 
 A small live office for DHS Interactive. The CEO sees the 12 agents as little characters in an office, in 2D or 3D, on a laptop or a phone. Static site, no build step, no server code.
 
-## How to open
+## Pages
+- `/` start page with 2 big buttons: **2.5D office** (`side/`) and **3D office** (`godot/`, the Godot web build). A small link "old simple version" opens the M1 pages in `old/`.
+- `side/` the 2.5D side view (Three.js, orbit with mouse or touch, pinch to zoom). Company mode: reads `../data/office.json` every 20 seconds, 12 fixed agents, one desk each in a fixed order (ids: ops, dev, designer, qa, gamedesigner, planner, researcher, growth, techartist, animfeel, audio, perf). Header shows "Company mode, last update <time>". Agents never time out. Add `?demo=1` (or press the demo button) for fake changing data. On a phone the list is at the bottom and can be folded with the arrow button.
+- `old/` the first simple 2D/3D version (M1). Same data file.
+
+## How to open (old version notes below also apply)
 - Online: open the GitHub Pages link (set up in M2).
 - Local: run `python3 -m http.server` in this folder, then open `http://localhost:8000/`. (Opening the file directly does not work, browsers block modules and JSON from `file://`.)
 - Switch 2D / 3D with the buttons at the top. The choice is remembered on the device.
@@ -38,9 +43,12 @@ The page reloads this file every 20 seconds and animates any change.
 When a task starts or ends, Ops updates the agent's `status`, `task` and `product`, and sets `updated` to the current time. Short task lines only (about 40 characters). The data in this repo now is demo data.
 
 ## Files
-- `index.html` page and styles
-- `js/app.js` data loading, list, info card, view switch, demo mode
-- `js/layout.js` shared positions and walking
-- `js/view2d.js` 2D canvas view
-- `js/view3d.js` 3D view (Three.js, own small orbit control)
+- `index.html` start page
+- `side/index.html` 2.5D office (one file; `side/vendor/` has OrbitControls and CSS2DRenderer from Three.js r187)
+- `godot/` the 3D office, Godot 4 web export (about 60 MB: index.html, .js, .wasm, .pck). Built from the agentsoffice repo, branch agent/company-mode, with `godot-office/tools/export_web.sh`. Reads `../data/office.json`. Demo button uses generic fake names.
+- `old/index.html` old page and styles
+- `old/js/app.js` data loading, list, info card, view switch, demo mode
+- `old/js/layout.js` shared positions and walking
+- `old/js/view2d.js` 2D canvas view
+- `old/js/view3d.js` 3D view (Three.js, own small orbit control)
 - `vendor/` Three.js r187 (MIT, local copy, no CDN)

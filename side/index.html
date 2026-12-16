@@ -64,7 +64,7 @@
     #hud.min { max-height: none; }
     #help { display: none; }
     .label .tag { font-size: 10px; padding: 2px 6px; }
-    .label .tool { font-size: 9px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+    .label .tool { display: none; }
   }
 </style>
 <script type="importmap">
@@ -121,16 +121,56 @@ scene.background = new THREE.Color(0x1b1f27);
 scene.fog = new THREE.Fog(0x1b1f27, 70, 130);
 
 const portrait = () => innerWidth / innerHeight < 0.9;
-const camera = new THREE.PerspectiveCamera(portrait() ? 55 : 45, innerWidth / innerHeight, 0.1, 300);
-camera.position.set(4, 15, 18);
-if (portrait()) camera.position.set(40, 40, 0);
+const camera = new THREE.PerspectiveCamera(portrait() ? 50 : 40, innerWidth / innerHeight, 0.1, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0, portrait() ? 0 : -1);
 controls.enableDamping = true;
-controls.maxPolarAngle = Math.PI * 0.47;
+controls.minPolarAngle = 0.3;                // never fully top-down
+controls.maxPolarAngle = Math.PI * 0.40;     // never below the floor
 controls.minDistance = 5;
-controls.maxDistance = 70;
-controls.update();
+controls.maxDistance = 120;
+
+// Fit-to-bounds: pick the distance so the whole office (30 x 20 floor, walls 3.2 high) fits the free screen area.
+const BOUNDS = [-15.2, 15.2, -10.2, 10.2, 3.3];
+const ELEV = 54 * Math.PI / 180;            // elevation above the floor
+function freeRect() {                        // area not covered by the list panel (pixels)
+  if (innerWidth > 600) return { x0: innerWidth > 900 ? 300 : 0, y0: 0, x1: innerWidth, y1: innerHeight };
+  return { x0: 0, y0: 0, x1: innerWidth, y1: innerHeight - 90 };
+}
+function projBox() {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const v = new THREE.Vector3();
+  for (const x of [BOUNDS[0], BOUNDS[1]]) for (const z of [BOUNDS[2], BOUNDS[3]]) for (const y of [0, BOUNDS[4]]) {
+    v.set(x, y, z).project(camera);
+    const px = (v.x + 1) / 2 * innerWidth, py = (1 - v.y) / 2 * innerHeight;
+    x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+  }
+  return { x0, x1, y0, y1 };
+}
+function fitCamera(resetDir) {
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = portrait() ? 50 : 40;
+  camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  let dir;
+  if (resetDir) dir = portrait() ? new THREE.Vector3(Math.cos(ELEV), Math.sin(ELEV), 0.001) : new THREE.Vector3(0, Math.sin(ELEV), Math.cos(ELEV));
+  else dir = camera.position.clone().normalize();
+  const r = freeRect(), m = 14, rw = r.x1 - r.x0 - 2 * m, rh = r.y1 - r.y0 - 2 * m;
+  let lo = 10, hi = 200;
+  for (let i = 0; i < 30; i++) {
+    const d = (lo + hi) / 2;
+    camera.position.copy(dir).multiplyScalar(d); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+    const p = projBox();
+    if (p.x1 - p.x0 <= rw && p.y1 - p.y0 <= rh) hi = d; else lo = d;
+  }
+  camera.position.copy(dir).multiplyScalar(hi); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+  const p = projBox();
+  const dx = (p.x0 + p.x1) / 2 - (r.x0 + r.x1) / 2, dy = (p.y0 + p.y1) / 2 - (r.y0 + r.y1) / 2;
+  camera.setViewOffset(innerWidth, innerHeight, dx, dy, innerWidth, innerHeight);
+  controls.maxDistance = Math.max(120, hi * 2);
+  controls.update();
+}
+fitCamera(true);
 
 scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 0.9));
 const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
@@ -142,11 +182,9 @@ sun.shadow.bias = -0.0005;
 scene.add(sun);
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.fov = portrait() ? 55 : 45;
-  camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   labelRenderer.setSize(innerWidth, innerHeight);
+  fitCamera(false);
 });
 
 // ---------------------------------------------------------------- helpers
@@ -345,7 +383,7 @@ class Agent {
 
   setInfo(session, displayName) {
     this.session = session;
-    this.labelEl.querySelector('.nm').textContent = displayName;
+    this.labelEl.querySelector('.nm').textContent = matchMedia('(max-width: 600px)').matches ? String(displayName).split(' ')[0] : displayName;
     this.labelEl.querySelector('.dot').className = 'dot ' + session.status;
     this.labelEl.querySelector('.tool').textContent = session.task && session.status !== 'idle' ? session.task : '';
     const c = STATUS_COLORS[session.status] ?? STATUS_COLORS.idle;

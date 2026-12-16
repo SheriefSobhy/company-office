@@ -63,7 +63,7 @@
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
     #hud.min { max-height: none; }
     #help { display: none; }
-    .label .tag { font-size: 10px; padding: 2px 6px; }
+    .label .tag { font-size: 9px; padding: 1px 5px; }
     .label .tool { display: none; }
   }
 </style>
@@ -121,17 +121,17 @@ scene.background = new THREE.Color(0x1b1f27);
 scene.fog = new THREE.Fog(0x1b1f27, 70, 130);
 
 const portrait = () => innerWidth / innerHeight < 0.9;
-const camera = new THREE.PerspectiveCamera(portrait() ? 50 : 40, innerWidth / innerHeight, 0.1, 300);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.minPolarAngle = 0.3;                // never fully top-down
-controls.maxPolarAngle = Math.PI * 0.40;     // never below the floor
+controls.minPolarAngle = Math.PI * 0.12;               // never fully top-down
+controls.maxPolarAngle = Math.PI * 0.44;     // never below the floor
 controls.minDistance = 5;
 controls.maxDistance = 120;
 
 // Fit-to-bounds: pick the distance so the whole office (30 x 20 floor, walls 3.2 high) fits the free screen area.
 const BOUNDS = [-15.2, 15.2, -10.2, 10.2, 3.3];
-const ELEV = 54 * Math.PI / 180;            // elevation above the floor
+const ELEV = 36 * Math.PI / 180, AZ = 22 * Math.PI / 180;  // low diagonal 2.5D view: elevation, angle off the main axis
 function freeRect() {                        // area not covered by the list panel (pixels)
   if (innerWidth > 600) return { x0: innerWidth > 900 ? 300 : 0, y0: 0, x1: innerWidth, y1: innerHeight };
   return { x0: 0, y0: 0, x1: innerWidth, y1: innerHeight - 90 };
@@ -148,12 +148,12 @@ function projBox() {
 }
 function fitCamera(resetDir) {
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = portrait() ? 50 : 40;
+  camera.fov = 45;
   camera.clearViewOffset();
   camera.updateProjectionMatrix();
   controls.target.set(0, 0, 0);
   let dir;
-  if (resetDir) dir = portrait() ? new THREE.Vector3(Math.cos(ELEV), Math.sin(ELEV), 0.001) : new THREE.Vector3(0, Math.sin(ELEV), Math.cos(ELEV));
+  if (resetDir) dir = new THREE.Vector3(Math.sin(AZ) * Math.cos(ELEV), Math.sin(ELEV), Math.cos(AZ) * Math.cos(ELEV));
   else dir = camera.position.clone().normalize();
   const r = freeRect(), m = 14, rw = r.x1 - r.x0 - 2 * m, rh = r.y1 - r.y0 - 2 * m;
   let lo = 10, hi = 200;
@@ -188,6 +188,7 @@ addEventListener('resize', () => {
 });
 
 // ---------------------------------------------------------------- helpers
+let labelCount = 0; // staggers label heights so close agents overlap less
 const matCache = new Map();
 function mat(color, extra = {}) {
   const key = color + JSON.stringify(extra);
@@ -374,7 +375,7 @@ class Agent {
     this.labelEl.className = 'label';
     this.labelEl.innerHTML = '<div class="tag"><span class="dot"></span><span class="nm"></span></div><div class="tool"></div>';
     this.label = new CSS2DObject(this.labelEl);
-    this.label.position.set(0, 2.45, 0); b.add(this.label);
+    this.label.position.set(0, 2.35 + (labelCount++ % 3) * 0.4, 0); b.add(this.label);
 
     this.pose = {}; // current joint values, blended toward targets
     this.path = []; this.spot = null; this.atSpot = false; this.status = null; this.desk = null;

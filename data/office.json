@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-16T14:00:00Z",
+  "agents": [
+    {"id":"ops","name":"Ops Manager","role":"Runs the company day","status":"working","task":"Planning today's run","product":"Company"},
+    {"id":"dev","name":"Developer","role":"Builds the apps","status":"working","task":"Building Company Office M1","product":"Company Office"},
+    {"id":"designer","name":"Designer","role":"UI and look","status":"waiting","task":"Needs CEO pick: app icon style","product":"Flooth"},
+    {"id":"qa","name":"QA","role":"Tests before merge","status":"working","task":"Testing login screen","product":"Flooth"},
+    {"id":"gamedesigner","name":"Game Designer","role":"Game plans","status":"done","task":"Wrote level plan","product":"Dead Perimeter"},
+    {"id":"planner","name":"Product Planner","role":"App and SaaS plans","status":"idle","task":"No task","product":"-"},
+    {"id":"researcher","name":"Market Researcher","role":"Compares rivals","status":"waiting","task":"Needs CEO answer: which market","product":"New idea"},
+    {"id":"growth","name":"Growth Manager","role":"Finds users","status":"idle","task":"No task","product":"-"},
+    {"id":"techartist","name":"Technical Artist","role":"Art in the engine","status":"working","task":"Making sprite sheets","product":"Dead Perimeter"},
+    {"id":"animfeel","name":"Animation and Feel","role":"Motion and game feel","status":"done","task":"Hit effects finished","product":"Dead Perimeter"},
+    {"id":"audio","name":"Audio Designer","role":"Sound and music","status":"idle","task":"No task","product":"-"},
+    {"id":"perf","name":"Performance Engineer","role":"Speed and memory","status":"working","task":"Checking frame rate on old phones","product":"Dead Perimeter"}
+  ]
+}

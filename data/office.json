@@ -1,17 +1,101 @@
 {
-  "updated": "2026-12-16T14:00:00Z",
+  "updated": "2026-12-16T16:00:59Z",
   "agents": [
-    {"id":"ops","name":"Ops Manager","role":"Runs the company day","status":"working","task":"Planning today's run","product":"Company"},
-    {"id":"dev","name":"Developer","role":"Builds the apps","status":"working","task":"Building Company Office M1","product":"Company Office"},
-    {"id":"designer","name":"Designer","role":"UI and look","status":"waiting","task":"Needs CEO pick: app icon style","product":"App 1"},
-    {"id":"qa","name":"QA","role":"Tests before merge","status":"working","task":"Testing login screen","product":"App 1"},
-    {"id":"gamedesigner","name":"Game Designer","role":"Game plans","status":"done","task":"Wrote level plan","product":"Game 1"},
-    {"id":"planner","name":"Product Planner","role":"App and SaaS plans","status":"idle","task":"No task","product":"-"},
-    {"id":"researcher","name":"Market Researcher","role":"Compares rivals","status":"waiting","task":"Needs CEO answer: which market","product":"New idea"},
-    {"id":"growth","name":"Growth Manager","role":"Finds users","status":"idle","task":"No task","product":"-"},
-    {"id":"techartist","name":"Technical Artist","role":"Art in the engine","status":"working","task":"Making sprite sheets","product":"Game 1"},
-    {"id":"animfeel","name":"Animation and Feel","role":"Motion and game feel","status":"done","task":"Hit effects finished","product":"Game 1"},
-    {"id":"audio","name":"Audio Designer","role":"Sound and music","status":"idle","task":"No task","product":"-"},
-    {"id":"perf","name":"Performance Engineer","role":"Speed and memory","status":"working","task":"Checking frame rate on old phones","product":"Game 1"}
+    {
+      "id": "ops",
+      "name": "Ops Manager",
+      "role": "Runs the company day",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "dev",
+      "name": "Developer",
+      "role": "Builds the apps",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "role": "UI and look",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "role": "Tests before merge",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "gamedesigner",
+      "name": "Game Designer",
+      "role": "Game plans",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "planner",
+      "name": "Product Planner",
+      "role": "App and SaaS plans",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "researcher",
+      "name": "Market Researcher",
+      "role": "Finds ideas",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "growth",
+      "name": "Growth Manager",
+      "role": "Finds users",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "techartist",
+      "name": "Technical Artist",
+      "role": "Art in the engine",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "animfeel",
+      "name": "Animation and Feel",
+      "role": "Motion and game feel",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "audio",
+      "name": "Audio Designer",
+      "role": "Sound and mix",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    },
+    {
+      "id": "perf",
+      "name": "Performance Engineer",
+      "role": "Speed and memory",
+      "status": "idle",
+      "task": "No task",
+      "product": "-"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:01:04Z",
+  "updated": "2026-12-16T16:01:06Z",
   "agents": [
     {
       "id": "ops",
@@ -29,9 +29,9 @@
       "id": "qa",
       "name": "QA",
       "role": "Tests before merge",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
+      "status": "done",
+      "task": "Finished",
+      "product": "Office"
     },
     {
       "id": "gamedesigner",

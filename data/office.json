@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16T17:43:45Z",
+  "updated": "2026-12-22T08:27:55Z",
   "agents": [
     {
       "id": "ops",
       "name": "Ops Manager",
       "role": "Runs the company day",
-      "status": "done",
-      "task": "Finished",
-      "product": "Office"
+      "status": "working",
+      "task": "Checking",
+      "product": "Company"
     },
     {
       "id": "dev",

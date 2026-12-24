@@ -1,17 +1,9 @@
 {
- "updated": "2026-12-24T20:35:44Z",
+ "updated": "2026-12-24T20:35:47Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
-   "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company"
-  },
-  {
-   "id": "ops-2-6fd4",
-   "name": "Ops Manager 2",
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
@@ -42,7 +34,7 @@
    "product": "Company"
   },
   {
-   "id": "qa-2-6fd4",
+   "id": "qa-2-fd52",
    "name": "QA 2",
    "role": "Tests before merge",
    "status": "working",
@@ -96,6 +88,14 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "audio",
+   "name": "Audio Designer",
+   "role": "Sound and mix",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "runs": {
@@ -129,13 +129,6 @@
    "word": "testing",
    "product": "Company",
    "ts": 1798144544
-  },
-  "dfe0c1b1:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798144535
   }
  }
 }

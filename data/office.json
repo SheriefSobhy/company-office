@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:32:51Z",
+ "updated": "2026-12-24T18:32:54Z",
  "agents": [
   {
    "id": "ops",
@@ -113,12 +113,12 @@
    "product": "Company",
    "ts": 1798137161
   },
-  "642c7ef0:m-qa": {
+  "642c7ef0:a-af911ff05f56af50e": {
    "role": "qa",
    "status": "working",
    "word": "testing",
    "product": "App 1",
-   "ts": 1798137171
+   "ts": 1798137174
   }
  }
 }

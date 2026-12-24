@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:33:01Z",
+ "updated": "2026-12-24T18:35:09Z",
  "agents": [
   {
    "id": "ops",
@@ -32,6 +32,14 @@
    "status": "working",
    "task": "Testing",
    "product": "App 1"
+  },
+  {
+   "id": "qa-2-fd52",
+   "name": "QA 2",
+   "role": "Tests before merge",
+   "status": "working",
+   "task": "Testing",
+   "product": "Company"
   },
   {
    "id": "gamedesigner",
@@ -88,17 +96,16 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "runs": {
+  "642c7ef0:a-af911ff05f56af50e": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "App 1",
+   "ts": 1798137174
+  },
   "24380cbe:h-ops": {
    "role": "ops",
    "status": "working",
@@ -106,12 +113,12 @@
    "product": "Company",
    "ts": 1798136834
   },
-  "642c7ef0:a-af911ff05f56af50e": {
+  "24380cbe:a-ab57c11f8ec00b02a": {
    "role": "qa",
    "status": "working",
    "word": "testing",
-   "product": "App 1",
-   "ts": 1798137174
+   "product": "Company",
+   "ts": 1798137308
   }
  }
 }

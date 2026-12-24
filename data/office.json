@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:35:47Z",
+ "updated": "2026-12-24T18:35:50Z",
  "agents": [
   {
    "id": "ops",
@@ -10,16 +10,8 @@
    "product": "Company"
   },
   {
-   "id": "ops-2-6fd4",
+   "id": "ops-2-fd52",
    "name": "Ops Manager 2",
-   "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company"
-  },
-  {
-   "id": "ops-3-6fd4",
-   "name": "Ops Manager 3",
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
@@ -96,6 +88,14 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "audio",
+   "name": "Audio Designer",
+   "role": "Sound and mix",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "runs": {
@@ -105,20 +105,6 @@
    "word": "planning",
    "product": "Company",
    "ts": 1798137320
-  },
-  "642c7ef0:a-af911ff05f56af50e": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "App 1",
-   "ts": 1798137174
-  },
-  "642c7ef0:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798137332
   },
   "dfe0c1b1:h-ops": {
    "role": "ops",
@@ -133,6 +119,13 @@
    "word": "building",
    "product": "Game 2",
    "ts": 1798137346
+  },
+  "642c7ef0:a-af911ff05f56af50e": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "App 1",
+   "ts": 1798137174
   }
  }
 }

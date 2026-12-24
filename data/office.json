@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24T18:11:09Z",
+  "updated": "2026-12-24T18:11:11Z",
   "agents": [
     {
       "id": "ops",
       "name": "Ops Manager",
       "role": "Runs the company day",
       "status": "working",
-      "task": "Checking",
+      "task": "Planning",
       "product": "App 1"
     },
     {

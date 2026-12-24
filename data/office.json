@@ -1,9 +1,17 @@
 {
- "updated": "2026-12-24T18:38:17Z",
+ "updated": "2026-12-24T18:38:20Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
+   "role": "Runs the company day",
+   "status": "working",
+   "task": "Planning",
+   "product": "Company"
+  },
+  {
+   "id": "ops-2-fd52",
+   "name": "Ops Manager 2",
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
@@ -88,14 +96,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "runs": {
@@ -112,6 +112,13 @@
    "word": "building",
    "product": "Game 2",
    "ts": 1798137346
+  },
+  "642c7ef0:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798137499
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:40:03Z",
+ "updated": "2026-12-24T18:40:12Z",
  "agents": [
   {
    "id": "ops",
@@ -8,14 +8,6 @@
    "status": "waiting",
    "task": "Waiting for CEO",
    "product": "App 1"
-  },
-  {
-   "id": "ops-2-fd52",
-   "name": "Ops Manager 2",
-   "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company"
   },
   {
    "id": "dev",
@@ -96,6 +88,14 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "runs": {
@@ -106,19 +106,12 @@
    "product": "App 1",
    "ts": 1798137519
   },
-  "dfe0c1b1:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798137590
-  },
   "dfe0c1b1:a-a262c96d584e97872": {
    "role": "qa",
    "status": "working",
    "word": "testing",
    "product": "Game 2",
-   "ts": 1798137603
+   "ts": 1798137607
   }
  }
 }

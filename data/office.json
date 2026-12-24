@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:39:50Z",
+ "updated": "2026-12-24T18:39:58Z",
  "agents": [
   {
    "id": "ops",
@@ -21,9 +21,9 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 2"
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "designer",
@@ -105,13 +105,6 @@
    "word": "waiting for ceo",
    "product": "App 1",
    "ts": 1798137519
-  },
-  "dfe0c1b1:m-dev": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Game 2",
-   "ts": 1798137346
   },
   "dfe0c1b1:h-ops": {
    "role": "ops",

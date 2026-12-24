@@ -1,21 +1,23 @@
 {
- "updated": "2026-12-24T20:59:30Z",
+ "updated": "2026-12-24T21:00:50Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798146023
   },
   {
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Building",
+   "product": "Office",
+   "since": 1798146031
   },
   {
    "id": "designer",
@@ -105,5 +107,22 @@
    "ts": 1798145117
   }
  ],
- "runs": {}
+ "runs": {
+  "24380cbe:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798146023,
+   "since": 1798146023
+  },
+  "24380cbe:a-a2d9c05593bc6e038": {
+   "role": "dev",
+   "status": "working",
+   "word": "building",
+   "product": "Office",
+   "ts": 1798146031,
+   "since": 1798146031
+  }
+ }
 }

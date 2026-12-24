@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-24T18:35:09Z",
+ "updated": "2026-12-24T18:35:12Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company"
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -105,13 +105,6 @@
    "word": "testing",
    "product": "App 1",
    "ts": 1798137174
-  },
-  "24380cbe:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798136834
   },
   "24380cbe:a-ab57c11f8ec00b02a": {
    "role": "qa",

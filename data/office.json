@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:35:37Z",
+ "updated": "2026-12-24T20:35:44Z",
  "agents": [
   {
    "id": "ops",
@@ -39,7 +39,7 @@
    "role": "Tests before merge",
    "status": "working",
    "task": "Testing",
-   "product": "Game 2"
+   "product": "Company"
   },
   {
    "id": "qa-2-6fd4",
@@ -127,8 +127,8 @@
    "role": "qa",
    "status": "working",
    "word": "testing",
-   "product": "Game 2",
-   "ts": 1798137607
+   "product": "Company",
+   "ts": 1798144544
   },
   "dfe0c1b1:h-ops": {
    "role": "ops",

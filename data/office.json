@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:11:11Z",
+  "updated": "2026-12-24T18:11:15Z",
   "agents": [
     {
       "id": "ops",
@@ -15,7 +15,7 @@
       "role": "Builds the apps",
       "status": "working",
       "task": "Building",
-      "product": "App 1"
+      "product": "Company"
     },
     {
       "id": "designer",

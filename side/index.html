@@ -52,19 +52,16 @@
   .label { pointer-events: none; }
   .label .stack { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .label.off .stack { visibility: hidden; }
-  .label.none { visibility: hidden; }
+  .label.rest .tag { background: rgba(15,18,25,0.68); color: #c3cad8; font-weight: 500; }
   .label .tag { display: flex; align-items: center; background: rgba(15,18,25,0.9); color: #fff; padding: 3px 8px;
     border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.15); }
   .label .tool { font-size: 11px; color: #fff; background: rgba(15,18,25,0.82); padding: 1px 7px; border-radius: 6px;
     border-left: 4px solid var(--pc); white-space: nowrap; }
+  .label .tool:empty { display: none; }
   #leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   #leads line { stroke: rgba(255,255,255,0.45); stroke-width: 1; }
 
-  #alert { position: fixed; z-index: 5; top: 12px; left: 304px; right: 12px; margin: 0; width: auto; min-height: 44px;
-    background: #ffcc33; color: #1b1f27; border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 700; font-size: 15px; text-align: left; }
-  #alert:hover { background: #ffd755; }
   #home { position: fixed; z-index: 5; top: 12px; right: 12px; margin: 0; width: auto; background: var(--panel); }
-  #alert:not([hidden]) ~ #home { top: 68px; }
   [hidden] { display: none !important; }
   #help { position: fixed; right: 12px; bottom: 12px; color: var(--muted); font-size: 11px; background: var(--panel);
     padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
@@ -80,9 +77,7 @@
   @media (max-width: 600px) {
     #hud { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
-    #alert { top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px; font-size: 14px; padding: 10px 12px; }
     #home { top: calc(8px + env(safe-area-inset-top)); right: 8px; }
-    #alert:not([hidden]) ~ #home { top: calc(64px + env(safe-area-inset-top)); }
     #help { display: none; }
     .label .tag { font-size: 10px; padding: 1px 6px; }
     .label .tag .dot { width: 7px; height: 7px; margin-right: 4px; }
@@ -129,7 +124,6 @@
   <a class="home" href="../">&larr; Back to start</a>
   </div>
 </div>
-<button id="alert" type="button" hidden></button>
 <button id="home" type="button" hidden>&#10530; Full view</button>
 <div id="help">Drag to orbit · right-drag to pan · scroll or pinch to zoom · click an agent in the list to focus</div>
 
@@ -167,18 +161,16 @@ controls.maxPolarAngle = Math.PI * 0.44;     // never below the floor
 controls.minDistance = 5;
 controls.maxDistance = 120;
 
-const hud = document.getElementById('hud'), alertEl = document.getElementById('alert'), homeBtn = document.getElementById('home');
+const hud = document.getElementById('hud'), homeBtn = document.getElementById('home');
 const phone = matchMedia('(max-width: 600px)');
 
 // Fit-to-bounds: pick the distance so the whole office (30 x 20 floor, walls 3.2 high) fits the free screen area.
 const BOUNDS = [-15.2, 15.2, -10.2, 10.2, 3.3];
 const RAD = Math.PI / 180;
-// Full view direction [angle off the main axis, elevation]. A phone looks along the long side, so the office is bigger.
-const homeAngles = () => (phone.matches ? [-82 * RAD, 48 * RAD] : [22 * RAD, 36 * RAD]);
-function freeRect() {                  // area not covered by the list panel or the yellow bar (pixels)
-  const bar = alertEl.hidden ? 0 : alertEl.getBoundingClientRect().bottom;
-  if (!phone.matches) return { x0: Math.min(hud.getBoundingClientRect().right + 8, innerWidth * 0.4), y0: bar, x1: innerWidth, y1: innerHeight };
-  return { x0: 0, y0: bar, x1: innerWidth, y1: hud.getBoundingClientRect().top };
+const ELEV = 36 * RAD, AZ = 22 * RAD;  // low diagonal 2.5D view: elevation, angle off the main axis (same on every screen)
+function freeRect() {                  // area not covered by the list panel (pixels)
+  if (!phone.matches) return { x0: Math.min(hud.getBoundingClientRect().right + 8, innerWidth * 0.4), y0: 0, x1: innerWidth, y1: innerHeight };
+  return { x0: 0, y0: 0, x1: innerWidth, y1: hud.getBoundingClientRect().top };
 }
 function projBox() {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -195,12 +187,11 @@ let focusId = null;
 const view = { x: 0, y: 0 };           // view offset, keeps the picture centred in the free area
 function applyView() { camera.setViewOffset(innerWidth, innerHeight, view.x, view.y, innerWidth, innerHeight); }
 function fitCamera() {
-  const [az, elev] = homeAngles();
   camera.aspect = innerWidth / innerHeight;
   camera.clearViewOffset();
   camera.updateProjectionMatrix();
-  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev));
-  const r = freeRect(), m = phone.matches ? 4 : 14, rw = Math.max(80, r.x1 - r.x0 - 2 * m), rh = Math.max(80, r.y1 - r.y0 - 2 * m);
+  const dir = new THREE.Vector3(Math.sin(AZ) * Math.cos(ELEV), Math.sin(ELEV), Math.cos(AZ) * Math.cos(ELEV));
+  const r = freeRect(), m = 14, rw = Math.max(80, r.x1 - r.x0 - 2 * m), rh = Math.max(80, r.y1 - r.y0 - 2 * m);
   let lo = 10, hi = 250;
   for (let i = 0; i < 30; i++) {
     const d = (lo + hi) / 2;
@@ -217,7 +208,11 @@ function fitCamera() {
   scene.fog.near = hi + 25; scene.fog.far = hi + 90;   // a far camera (small screen) must not fog the office
   controls.update();
 }
-function goHome() { focusId = null; atHome = true; homeBtn.hidden = true; fitCamera(); }
+function goHome() {
+  focusId = null; atHome = true; homeBtn.hidden = true;
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true; // drop any leftover spin from a drag
+  fitCamera();
+}
 function leaveHome() { atHome = false; homeBtn.hidden = false; }
 function focusAgent(key) { focusId = key; leaveHome(); }
 homeBtn.onclick = goHome;
@@ -277,8 +272,8 @@ box(14.5, 0.02, 19, 0x8f99a6, -7.25, 0.01, 0);                 // office carpet
 box(11, 0.02, 7.8, 0x6d5b8c, 9.5, 0.01, -5.9);                    // lounge rug
 box(11, 0.02, 7, 0xd8d3c7, 9.5, 0.01, 6.4);                       // coffee tiles
 box(30, 3.2, 0.3, 0xe7e2d8, 0, 1.6, -10.15);                      // back wall
-const leftWall = box(0.3, 3.2, 20, 0xded8cc, -15.15, 1.6, 0);     // left wall
-const rightWall = box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);     // right wall
+box(0.3, 3.2, 20, 0xded8cc, -15.15, 1.6, 0);     // left wall
+box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);     // right wall
 for (let x = -12; x <= 12; x += 6) {                              // windows
   box(4, 1.4, 0.05, mat(0xa9d4ff, { emissive: 0x6b9ccc, emissiveIntensity: 0.6 }), x, 1.9, -9.98);
 }
@@ -324,7 +319,8 @@ function makeDesk(x, row) {
 }
 
 // Whiteboard + plants on the left side
-const board = [box(0.06, 1.3, 3.2, 0xffffff, -14.95, 1.6, 3.5), box(0.08, 1.4, 3.3, 0x777777, -14.98, 1.6, 3.5)];
+box(0.06, 1.3, 3.2, 0xffffff, -14.95, 1.6, 3.5);
+box(0.08, 1.4, 3.3, 0x777777, -14.98, 1.6, 3.5);
 for (const [x, z] of [[-13.8, 9.2], [0.5, -9], [3.2, 9]]) {
   cyl(0.25, 0.2, 0.55, 0x8a5a3b, x, 0.27, z);
   mesh(new THREE.IcosahedronGeometry(0.55, 0), 0x3f8f4a, x, 0.95, z);
@@ -430,7 +426,7 @@ class Agent {
     this.light.add(this.halo);
 
     const el = (tag, cls, parent) => { const n = document.createElement(tag); n.className = cls; parent?.appendChild(n); return n; };
-    this.labelEl = el('div', 'label none');
+    this.labelEl = el('div', 'label');
     this.stackEl = el('div', 'stack', this.labelEl);
     const tag = el('div', 'tag', this.stackEl);
     this.dotEl = el('span', 'dot', tag);
@@ -439,7 +435,7 @@ class Agent {
     this.label = new CSS2DObject(this.labelEl);
     this.label.center.set(0.5, 1);                 // the tag sits above its anchor point
     this.label.position.set(0, 2.3, 0); this.root.add(this.label);   // on the root: no bobbing
-    this.tagged = false; this.shift = 0;
+    this.tagAt = null;                              // where the tag was moved to, from its natural place
 
     this.pose = {}; // current joint values, blended toward targets
     this.path = []; this.spot = null; this.atSpot = false; this.status = null; this.desk = null;
@@ -449,8 +445,7 @@ class Agent {
   setInfo(session) {
     this.session = session;
     const busy = isBusy(session);
-    this.tagged = busy;
-    this.labelEl.classList.toggle('none', !busy);
+    this.labelEl.classList.toggle('rest', !busy);
     this.nameEl.textContent = session.name;
     this.dotEl.className = 'dot ' + session.status;
     this.toolEl.textContent = busy ? joinDot(session.status === 'waiting' ? 'Needs you' : session.task, session.product) : '';
@@ -685,7 +680,7 @@ function render() {
   renderPanel();
 }
 
-// ---------------------------------------------------------------- yellow bar and list panel
+// ---------------------------------------------------------------- list panel
 const busyHead = document.getElementById('busyHead'), busyEl = document.getElementById('busy'), emptyEl = document.getElementById('empty');
 const idleBox = document.getElementById('idleBox'), idleEl = document.getElementById('idle'), recentEl = document.getElementById('recent');
 const shown = new Map(); // element -> what it shows now, so it is rebuilt only on a change (taps are not lost)
@@ -724,20 +719,10 @@ const rowData = (s) => {
   };
 };
 
-function renderBar(waiting) {
-  const first = waiting[0];
-  alertEl.hidden = !first;
-  if (!first) return;
-  const more = waiting.length > 1 ? ` · +${waiting.length - 1} more` : '';
-  alertEl.textContent = `✋ ${joinDot(`${first.name} is waiting for you`, first.product)}${more} ›`;
-  alertEl.onclick = () => focusAgent(first.key);
-}
-
 function renderPanel() {
   const all = current();
   const waiting = waitingList(all), busy = [...waiting, ...all.filter((s) => s.status === 'working')];
   const idle = all.filter((s) => !isBusy(s));
-  renderBar(waiting);
   emptyEl.hidden = all.length > 0;
   emptyEl.textContent = demoOn ? 'Starting demo…' : 'No data yet.';
   busyHead.hidden = !all.length;
@@ -815,9 +800,9 @@ demoBtn.onclick = () => (demoOn ? stopDemo() : startDemo());
 const toggle = document.getElementById('toggle');
 function setMin(min) { hud.classList.toggle('min', min); toggle.setAttribute('aria-expanded', String(!min)); toggle.textContent = min ? '▴' : '▾'; }
 toggle.onclick = () => setMin(!hud.classList.contains('min'));
-// The free area changes when the panel or the yellow bar changes size.
+// The free area changes when the panel changes size.
 const sizes = new ResizeObserver(() => { if (atHome) fitCamera(); });
-sizes.observe(hud); sizes.observe(alertEl);
+sizes.observe(hud);
 
 fitCamera();
 poll();
@@ -827,50 +812,74 @@ if (new URLSearchParams(location.search).has('demo')) startDemo();
 // ---------------------------------------------------------------- name tags never cover each other
 const leads = document.getElementById('leads');
 const anchor = new THREE.Vector3();
-let tagOrder = [];
 function obstacles() {
-  return [hud, alertEl, homeBtn, document.getElementById('help')]
+  return [hud, homeBtn, document.getElementById('help')]
     .map((e) => e.getBoundingClientRect()).filter((r) => r.width);
 }
-const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+const inside = (x, y, r) => x > r.left && x < r.right && y > r.top && y < r.bottom;
+const turn = (a, b, x, y) => Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
+const crosses = (l, m) => turn(l[0], l[1], ...m[0]) * turn(l[0], l[1], ...m[1]) < 0 && turn(m[0], m[1], ...l[0]) * turn(m[0], m[1], ...l[1]) < 0;
+const hits = (l, r) => inside(...l[0], r) || inside(...l[1], r)
+  || crosses(l, [[r.left, r.top], [r.right, r.bottom]]) || crosses(l, [[r.left, r.bottom], [r.right, r.top]]);
+const clamp = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
+const rank = (a) => (a.status === 'waiting' ? 0 : a.status === 'working' ? 1 : 2);   // who gets the best spot
 function declutter() {
-  const fixed = obstacles(), items = [], lines = [];
+  const fixed = obstacles(), panel = hud.getBoundingClientRect(), items = [];
   for (const [key, a] of agents) {
-    if (!a.tagged) continue;
     a.label.getWorldPosition(anchor).project(camera);
     const x = (anchor.x + 1) / 2 * innerWidth, y = (1 - anchor.y) / 2 * innerHeight;
-    const hiddenSpot = anchor.z > 1 || x < 0 || x > innerWidth || y < 0 || y > innerHeight + 30
-      || fixed.some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
-    a.labelEl.classList.toggle('off', hiddenSpot);
-    if (!hiddenSpot) items.push({ key, a, x, y, w: a.stackEl.offsetWidth, h: a.stackEl.offsetHeight });
+    // No tag for an agent that is not on the screen (zoomed in or dragged away, or behind the list).
+    const gone = anchor.z > 1 || x < 0 || x > innerWidth || y < 0 || y > innerHeight || inside(x, y, panel);
+    a.labelEl.classList.toggle('off', gone);
+    a.root.getWorldPosition(anchor).project(camera);                          // feet, so tags avoid covering people
+    if (!gone) items.push({ key, a, x, y, feet: (1 - anchor.y) / 2 * innerHeight, w: a.stackEl.offsetWidth, h: a.stackEl.offsetHeight });
   }
-  // Front (lowest on screen) first. Two tags swap turns only on a clear difference, so they do not flicker.
-  const byKey = new Map(items.map((i) => [i.key, i]));
-  tagOrder = tagOrder.filter((k) => byKey.has(k));
-  for (const i of items) if (!tagOrder.includes(i.key)) tagOrder.push(i.key);
-  for (let n = 0; n < tagOrder.length; n++) for (let m = 0; m + 1 < tagOrder.length - n; m++) {
-    if (byKey.get(tagOrder[m + 1]).y > byKey.get(tagOrder[m]).y + 10) [tagOrder[m], tagOrder[m + 1]] = [tagOrder[m + 1], tagOrder[m]];
-  }
-  const placed = [...fixed];
-  for (const key of tagOrder) {
-    const it = byKey.get(key);
-    const left = Math.min(Math.max(it.x - it.w / 2, 2), innerWidth - it.w - 2);
-    const at = (dy) => ({ left, right: left + it.w, top: it.y - it.h + dy, bottom: it.y + dy });
-    const free = (dy) => { const b = at(dy); return b.top >= 0 && b.bottom <= innerHeight && !placed.some((p) => overlaps(b, p)); };
-    // Candidate shifts: none, or just above / below something already there. Take the shortest free one.
-    const options = [0];
-    for (const p of placed) options.push(p.top - 3 - it.y, p.bottom + 3 - (it.y - it.h));
-    const best = options.filter(free).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-    if (best === undefined) { it.a.labelEl.classList.add('off'); continue; }
-    const dy = it.a.shift && free(it.a.shift) && Math.abs(it.a.shift) <= Math.abs(best) + 8 ? it.a.shift : best;
-    it.a.shift = dy;
-    it.a.stackEl.style.transform = `translate(${Math.round(left - (it.x - it.w / 2))}px, ${Math.round(dy)}px)`;
-    placed.push(at(dy));
-    if (Math.abs(dy) > 6) lines.push([it.x, it.y, it.x, dy < 0 ? it.y + dy : it.y + dy - it.h]);
+  items.sort((p, q) => rank(p.a) - rank(q.a) || (p.key < q.key ? -1 : 1));    // a fixed order, so no flicker
+  const placed = [], lines = [];
+  for (const it of items) {
+    const { x, y, w, h } = it, homeX = x - w / 2, homeY = y - h;             // natural place: just above the head
+    const taken = [...fixed, ...placed];
+    const at = (left, top) => ({ left, top, right: left + w, bottom: top + h });
+    const free = (b) => b.left >= 2 && b.right <= innerWidth - 2 && b.top >= 2 && b.bottom <= innerHeight - 2
+      && !taken.some((p) => b.left < p.right + 1 && b.right > p.left - 1 && b.top < p.bottom + 1 && b.bottom > p.top - 1);   // 1px air
+    const lineTo = (b) => [[x, y], [clamp(x, b.left, b.right), clamp(y, b.top, b.bottom)]];
+    // Price of a spot: distance from the head, plus a little for covering people or tangling the thin lines.
+    const cost = (b, limit) => {
+      let c = Math.hypot(b.left - homeX, b.top - homeY);
+      if (c >= limit) return c;
+      const line = lineTo(b);
+      for (const o of items) if (b.left < o.x + 4 && b.right > o.x - 4 && b.top < o.feet && b.bottom > o.y) c += 22;
+      for (const l of lines) c += (crosses(line, l) ? 40 : 0) + (hits(l, b) ? 25 : 0);
+      for (const p of placed) if (hits(line, p)) c += 25;
+      return c;
+    };
+    // Spots to try: the natural one, the screen edges, and right beside everything already there (2px gap).
+    const xs = [homeX, 3, innerWidth - w - 3], ys = [homeY, 3, innerHeight - h - 3];
+    for (const p of taken) { xs.push(p.left - w - 2, p.right + 2); ys.push(p.top - h - 2, p.bottom + 2); }
+    const tx = [...new Set(xs.map((n) => clamp(n, 3, innerWidth - w - 3)))];
+    const ty = [...new Set(ys.map((n) => clamp(n, 3, innerHeight - h - 3)))];
+    let best = null, price = Infinity;
+    for (const left of tx) for (const top of ty) {
+      if (Math.hypot(left - homeX, top - homeY) >= price) continue;
+      const b = at(left, top);
+      if (!free(b)) continue;
+      const c = cost(b, price);
+      if (c < price) { price = c; best = b; }
+    }
+    // Stay where it was unless the new spot is clearly better, so tags do not jump around.
+    const old = it.a.tagAt && at(homeX + it.a.tagAt[0], homeY + it.a.tagAt[1]);
+    if (old && free(old) && cost(old, Infinity) <= price + 40) best = old;
+    it.a.labelEl.classList.toggle('off', !best);
+    if (!best) continue;
+    it.a.tagAt = [best.left - homeX, best.top - homeY];
+    it.a.stackEl.style.transform = `translate(${it.a.tagAt[0].toFixed(1)}px, ${it.a.tagAt[1].toFixed(1)}px)`;
+    placed.push(best);
+    const line = lineTo(best);
+    if (Math.hypot(line[1][0] - x, line[1][1] - y) > 6) lines.push(line);
   }
   while (leads.childElementCount > lines.length) leads.lastChild.remove();
   while (leads.childElementCount < lines.length) leads.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'line'));
-  lines.forEach((l, i) => ['x1', 'y1', 'x2', 'y2'].forEach((k, j) => leads.children[i].setAttribute(k, l[j].toFixed(1))));
+  lines.forEach((l, i) => ['x1', 'y1', 'x2', 'y2'].forEach((k, j) => leads.children[i].setAttribute(k, l.flat()[j].toFixed(1))));
 }
 
 // ---------------------------------------------------------------- loop
@@ -882,14 +891,6 @@ renderer.domElement.addEventListener('pointerdown', (e) => { focusId = null; pre
 renderer.domElement.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) > 6) userMoves(); });
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { press = null; });
 renderer.domElement.addEventListener('wheel', userMoves, { passive: true });
-// Looking from a side (phone view): lower that wall so it does not hide the office.
-function cutaway() {
-  const az = controls.getAzimuthalAngle();
-  const low = (wall, cut) => { wall.scale.y = cut ? 0.15 : 1; wall.position.y = cut ? 0.24 : 1.6; };
-  const left = az < -55 * RAD;
-  low(leftWall, left); low(rightWall, az > 55 * RAD);
-  for (const m of board) m.visible = !left;
-}
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   for (const a of agents.values()) a.update(dt, t);
@@ -908,7 +909,6 @@ renderer.setAnimationLoop(() => {
     applyView();
   }
   controls.update();
-  cutaway();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
   declutter();

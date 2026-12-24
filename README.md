@@ -4,7 +4,12 @@ A small live office for DHS Interactive. The CEO sees the 12 agents as little ch
 
 ## Pages
 - `/` start page with 2 big buttons: **2.5D office** (`side/`) and **3D office** (`godot/`, the Godot web build). A small link "old simple version" opens the M1 pages in `old/`.
-- `side/` the 2.5D side view (Three.js, orbit with mouse or touch, pinch to zoom). Company mode: reads `../data/office.json` every 20 seconds, 12 fixed agents, one desk each in a fixed order (ids: ops, dev, designer, qa, gamedesigner, planner, researcher, growth, techartist, animfeel, audio, perf). Header shows "Company mode, last update <time>". Agents never time out. Add `?demo=1` (or press the demo button) for fake changing data. On a phone the list is at the bottom and can be folded with the arrow button.
+- `side/` the 2.5D side view (Three.js, orbit with mouse or touch, pinch to zoom). Company mode: reads `../data/office.json` every 20 seconds. 12 desks: the 12 company agents have a fixed one, extra copies ("Developer 2") take a free one. Add `?demo=1` (or press the demo button at the bottom of the list) for fake changing data.
+  - A yellow bar shows who is waiting for you. Tap it to zoom to that agent.
+  - The list shows "Working now" (waiting first) with the time working, a folded "Idle" group and the last 5 finished tasks.
+  - Only working and waiting agents have a name tag. Tags move so they never cover each other.
+  - Each product code has its own colour, also on the desk of a working agent.
+  - On a phone the office is seen from the side so it looks bigger; the list is at the bottom and can be folded. "Full view" goes back after a zoom or a drag.
 - `old/` the first simple 2D/3D version (M1). Same data file.
 
 ## How to open (old version notes below also apply)
@@ -30,13 +35,15 @@ The page reloads this file every 20 seconds and animates any change.
   "updated": "2026-12-16T14:00:00Z",
   "agents": [
     { "id": "dev", "name": "Developer", "role": "Builds the apps",
-      "status": "working", "task": "Building Company Office M1", "product": "Company Office" }
-  ]
+      "status": "working", "task": "Building", "product": "Game 1", "since": 1798138000 }
+  ],
+  "recent": [ { "name": "QA", "product": "App 1", "ts": 1798137000 } ]
 }
 ```
 - `updated`: ISO time, shown as "Last update".
 - `status`: one of `working`, `waiting`, `idle`, `done`.
-- Keep the same agent order (each agent has its own desk). Up to 12 agents have a desk and a spot. Agents 13 to 24 show in the list (and can be selected there) but have no desk or character in the office. More than 24 are ignored.
+- `since` (epoch seconds, working or waiting only) and `recent` (newest first) are optional.
+- Extra copies have ids like `dev-2-abcd`. Up to 12 agents have a character in the office (busy ones first); the list shows all.
 - Never put secrets, keys or private text in this file. It is public once published.
 
 ## What Ops writes

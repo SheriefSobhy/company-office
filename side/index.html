@@ -25,27 +25,47 @@
     background: #2a3345; color: var(--text); font: inherit; cursor: pointer; }
   button:hover { background: #34405a; }
   button.on { background: #3d5b2f; border-color: #5d8c47; }
-  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 12px 0 8px; color: var(--muted); font-size: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+  #demoBtn { width: auto; margin-top: 8px; padding: 5px 10px; min-height: 32px; font-size: 12px; color: var(--muted); }
+  #demoBtn.on { color: var(--text); }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; flex: none; }
   .working { background: var(--working); box-shadow: 0 0 6px var(--working); }
   .waiting { background: var(--waiting); box-shadow: 0 0 6px var(--waiting); }
   .idle { background: var(--idle); }
   .done { background: var(--done); box-shadow: 0 0 6px var(--done); }
-  #list { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
-  .agent { display: flex; align-items: center; padding: 6px 4px; border-radius: 6px; cursor: pointer; gap: 2px; }
-  .agent:hover { background: rgba(255,255,255,0.06); }
+  #list { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+  .head { font-weight: 700; padding: 2px 4px; }
+  .agent { display: flex; align-items: center; min-height: 40px; padding: 5px 4px; border-radius: 6px; cursor: pointer; gap: 2px; }
+  .agent:hover, .agent:focus-visible { background: rgba(255,255,255,0.06); }
   .agent .meta { min-width: 0; flex: 1; }
   .agent .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .agent .task { color: #cfd6e4; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .agent .task:empty { display: none; }
-  .agent .sub { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .empty { color: var(--muted); font-size: 12px; padding: 6px 2px; }
-  .label { pointer-events: none; transform: translateY(-4px); display: flex; flex-direction: column; align-items: center; }
-  .label .tag { display: flex; align-items: center; background: rgba(15,18,25,0.85); color: #fff; padding: 3px 8px;
-    border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.15); }
-  .label .tool { margin-top: 2px; font-size: 10px; color: #cfd6e4; background: rgba(15,18,25,0.7); padding: 1px 6px; border-radius: 8px; }
-  .label .tool { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .label .tool:empty { display: none; }
+  .agent .sub { color: var(--muted); font-size: 11px; }
+  .agent .sub:empty, .agent .task:empty { display: none; }
+  .pill { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--pc); }
+  #idleBox summary { color: var(--muted); padding: 9px 4px; cursor: pointer; }
+  #recent { border-top: 1px solid var(--line); margin-top: 4px; padding: 6px 4px 0; font-size: 12px; color: var(--muted); }
+  #recent:empty { display: none; }
+  .empty { color: var(--muted); font-size: 12px; padding: 6px 4px; }
+
+  /* name tags: the outer .label is placed by CSS2DRenderer, the inner .stack is moved by the declutter step */
+  .label { pointer-events: none; }
+  .label .stack { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .label.off .stack { visibility: hidden; }
+  .label.none { visibility: hidden; }
+  .label .tag { display: flex; align-items: center; background: rgba(15,18,25,0.9); color: #fff; padding: 3px 8px;
+    border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.15); }
+  .label .tool { font-size: 11px; color: #fff; background: rgba(15,18,25,0.82); padding: 1px 7px; border-radius: 6px;
+    border-left: 4px solid var(--pc); white-space: nowrap; }
+  #leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #leads line { stroke: rgba(255,255,255,0.45); stroke-width: 1; }
+
+  #alert { position: fixed; z-index: 5; top: 12px; left: 304px; right: 12px; margin: 0; width: auto; min-height: 44px;
+    background: #ffcc33; color: #1b1f27; border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 700; font-size: 15px; text-align: left; }
+  #alert:hover { background: #ffd755; }
+  #home { position: fixed; z-index: 5; top: 12px; right: 12px; margin: 0; width: auto; background: var(--panel); }
+  #alert:not([hidden]) ~ #home { top: 68px; }
+  [hidden] { display: none !important; }
   #help { position: fixed; right: 12px; bottom: 12px; color: var(--muted); font-size: 11px; background: var(--panel);
     padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
   #hud .top { display: flex; align-items: center; gap: 8px; }
@@ -53,17 +73,25 @@
   #toggle { margin: 0; width: 44px; height: 44px; flex: none; font-size: 18px; padding: 0; }
   #hud.min { overflow: hidden; }
   #hud.min .body { display: none; }
-  .home { color: var(--muted); font-size: 12px; text-decoration: none; }
-  .agent { min-height: 40px; }
+  .home { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; text-decoration: none; }
   button { min-height: 40px; }
   html, body { overscroll-behavior: none; }
   #scene canvas { touch-action: none; }
   @media (max-width: 600px) {
-    #hud { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 52%; border-radius: 14px 14px 0 0; border-bottom: 0;
+    #hud { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
-    #hud.min { max-height: none; }
+    #alert { top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px; font-size: 14px; padding: 10px 12px; }
+    #home { top: calc(8px + env(safe-area-inset-top)); right: 8px; }
+    #alert:not([hidden]) ~ #home { top: calc(64px + env(safe-area-inset-top)); }
     #help { display: none; }
-    .label .tag { font-size: 9px; padding: 1px 5px; }
+    .label .tag { font-size: 10px; padding: 1px 6px; }
+    .label .tag .dot { width: 7px; height: 7px; margin-right: 4px; }
+    .label .tool { display: none; }
+  }
+  @media (max-height: 500px) {              /* phone on its side: small one-line tags, no help text */
+    #help { display: none; }
+    .label .tag { font-size: 10px; padding: 1px 6px; }
+    .label .tag .dot { width: 7px; height: 7px; margin-right: 4px; }
     .label .tool { display: none; }
   }
 </style>
@@ -84,6 +112,13 @@
     <button id="toggle" type="button" aria-label="Show or hide the list" aria-expanded="true">&#9662;</button>
   </div>
   <div class="body">
+  <div id="list">
+    <div id="empty" class="empty">No data yet.</div>
+    <div id="busyHead" class="head" hidden></div>
+    <div id="busy"></div>
+    <details id="idleBox" hidden><summary></summary><div id="idle"></div></details>
+    <div id="recent"></div>
+  </div>
   <button id="demoBtn" type="button">Start demo mode</button>
   <div class="legend">
     <span><span class="dot working"></span>working · desk</span>
@@ -91,10 +126,11 @@
     <span><span class="dot idle"></span>idle · coffee</span>
     <span><span class="dot done"></span>done · lounge</span>
   </div>
-  <div id="list"></div>
   <a class="home" href="../">&larr; Back to start</a>
   </div>
 </div>
+<button id="alert" type="button" hidden></button>
+<button id="home" type="button" hidden>&#10530; Full view</button>
 <div id="help">Drag to orbit · right-drag to pan · scroll or pinch to zoom · click an agent in the list to focus</div>
 
 <script type="module">
@@ -114,13 +150,15 @@ host.appendChild(renderer.domElement);
 const labelRenderer = new CSS2DRenderer();
 labelRenderer.setSize(innerWidth, innerHeight);
 Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none' });
+const leadLayer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+leadLayer.id = 'leads';
+host.appendChild(leadLayer);
 host.appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1b1f27);
 scene.fog = new THREE.Fog(0x1b1f27, 70, 130);
 
-const portrait = () => innerWidth / innerHeight < 0.9;
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -129,12 +167,18 @@ controls.maxPolarAngle = Math.PI * 0.44;     // never below the floor
 controls.minDistance = 5;
 controls.maxDistance = 120;
 
+const hud = document.getElementById('hud'), alertEl = document.getElementById('alert'), homeBtn = document.getElementById('home');
+const phone = matchMedia('(max-width: 600px)');
+
 // Fit-to-bounds: pick the distance so the whole office (30 x 20 floor, walls 3.2 high) fits the free screen area.
 const BOUNDS = [-15.2, 15.2, -10.2, 10.2, 3.3];
-const ELEV = 36 * Math.PI / 180, AZ = 22 * Math.PI / 180;  // low diagonal 2.5D view: elevation, angle off the main axis
-function freeRect() {                        // area not covered by the list panel (pixels)
-  if (innerWidth > 600) return { x0: innerWidth > 900 ? 300 : 0, y0: 0, x1: innerWidth, y1: innerHeight };
-  return { x0: 0, y0: 0, x1: innerWidth, y1: innerHeight - 90 };
+const RAD = Math.PI / 180;
+// Full view direction [angle off the main axis, elevation]. A phone looks along the long side, so the office is bigger.
+const homeAngles = () => (phone.matches ? [-82 * RAD, 48 * RAD] : [22 * RAD, 36 * RAD]);
+function freeRect() {                  // area not covered by the list panel or the yellow bar (pixels)
+  const bar = alertEl.hidden ? 0 : alertEl.getBoundingClientRect().bottom;
+  if (!phone.matches) return { x0: Math.min(hud.getBoundingClientRect().right + 8, innerWidth * 0.4), y0: bar, x1: innerWidth, y1: innerHeight };
+  return { x0: 0, y0: bar, x1: innerWidth, y1: hud.getBoundingClientRect().top };
 }
 function projBox() {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -146,17 +190,18 @@ function projBox() {
   }
   return { x0, x1, y0, y1 };
 }
-function fitCamera(resetDir) {
+let atHome = true;                     // false once the user moves the camera or focuses an agent
+let focusId = null;
+const view = { x: 0, y: 0 };           // view offset, keeps the picture centred in the free area
+function applyView() { camera.setViewOffset(innerWidth, innerHeight, view.x, view.y, innerWidth, innerHeight); }
+function fitCamera() {
+  const [az, elev] = homeAngles();
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = 45;
   camera.clearViewOffset();
   camera.updateProjectionMatrix();
-  controls.target.set(0, 0, 0);
-  let dir;
-  if (resetDir) dir = new THREE.Vector3(Math.sin(AZ) * Math.cos(ELEV), Math.sin(ELEV), Math.cos(AZ) * Math.cos(ELEV));
-  else dir = camera.position.clone().normalize();
-  const r = freeRect(), m = 14, rw = r.x1 - r.x0 - 2 * m, rh = r.y1 - r.y0 - 2 * m;
-  let lo = 10, hi = 200;
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev));
+  const r = freeRect(), m = phone.matches ? 4 : 14, rw = Math.max(80, r.x1 - r.x0 - 2 * m), rh = Math.max(80, r.y1 - r.y0 - 2 * m);
+  let lo = 10, hi = 250;
   for (let i = 0; i < 30; i++) {
     const d = (lo + hi) / 2;
     camera.position.copy(dir).multiplyScalar(d); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
@@ -165,12 +210,17 @@ function fitCamera(resetDir) {
   }
   camera.position.copy(dir).multiplyScalar(hi); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
   const p = projBox();
-  const dx = (p.x0 + p.x1) / 2 - (r.x0 + r.x1) / 2, dy = (p.y0 + p.y1) / 2 - (r.y0 + r.y1) / 2;
-  camera.setViewOffset(innerWidth, innerHeight, dx, dy, innerWidth, innerHeight);
+  view.x = (p.x0 + p.x1) / 2 - (r.x0 + r.x1) / 2; view.y = (p.y0 + p.y1) / 2 - (r.y0 + r.y1) / 2;
+  applyView();
+  controls.target.set(0, 0, 0);
   controls.maxDistance = Math.max(120, hi * 2);
+  scene.fog.near = hi + 25; scene.fog.far = hi + 90;   // a far camera (small screen) must not fog the office
   controls.update();
 }
-fitCamera(true);
+function goHome() { focusId = null; atHome = true; homeBtn.hidden = true; fitCamera(); }
+function leaveHome() { atHome = false; homeBtn.hidden = false; }
+function focusAgent(key) { focusId = key; leaveHome(); }
+homeBtn.onclick = goHome;
 
 scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 0.9));
 const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
@@ -181,14 +231,20 @@ Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 16, bottom: -16, n
 sun.shadow.bias = -0.0005;
 scene.add(sun);
 
+function refit() { if (atHome) fitCamera(); else { camera.aspect = innerWidth / innerHeight; applyView(); } }
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
   labelRenderer.setSize(innerWidth, innerHeight);
-  fitCamera(false);
+  refit();
+});
+
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+  refit();
 });
 
 // ---------------------------------------------------------------- helpers
-let labelCount = 0; // staggers label heights so close agents overlap less
 const matCache = new Map();
 function mat(color, extra = {}) {
   const key = color + JSON.stringify(extra);
@@ -221,8 +277,8 @@ box(14.5, 0.02, 19, 0x8f99a6, -7.25, 0.01, 0);                 // office carpet
 box(11, 0.02, 7.8, 0x6d5b8c, 9.5, 0.01, -5.9);                    // lounge rug
 box(11, 0.02, 7, 0xd8d3c7, 9.5, 0.01, 6.4);                       // coffee tiles
 box(30, 3.2, 0.3, 0xe7e2d8, 0, 1.6, -10.15);                      // back wall
-box(0.3, 3.2, 20, 0xded8cc, -15.15, 1.6, 0);                      // left wall
-box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);                       // right wall
+const leftWall = box(0.3, 3.2, 20, 0xded8cc, -15.15, 1.6, 0);     // left wall
+const rightWall = box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);     // right wall
 for (let x = -12; x <= 12; x += 6) {                              // windows
   box(4, 1.4, 0.05, mat(0xa9d4ff, { emissive: 0x6b9ccc, emissiveIntensity: 0.6 }), x, 1.9, -9.98);
 }
@@ -247,6 +303,9 @@ function makeDesk(x, row) {
   box(0.6, 0.03, 0.2, 0x333333, x, 0.8, z + 0.12, g);              // keyboard
   box(0.1, 0.03, 0.14, 0x333333, x + 0.45, 0.8, z + 0.14, g);      // mouse
   cyl(0.05, 0.05, 0.1, 0xffffff, x - 0.7, 0.84, z + 0.1, g);       // mug
+  const padMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x000000, roughness: 0.6 });
+  const pad = box(1.7, 0.012, 0.7, padMat, x, 0.79, z + 0.08, g);  // product colour, seen from any side
+  pad.visible = false;
   // chair
   const cz = row.chairZ;
   box(0.55, 0.08, 0.55, 0x2d3a55, x, 0.45, cz, g);
@@ -256,7 +315,7 @@ function makeDesk(x, row) {
   if (x === DESK_XS[0]) cyl(0.22, 0.18, 0.5, 0x8a5a3b, x - 1.6, 0.25, z, g); // plant pot at row start
   if (x === DESK_XS[0]) mesh(new THREE.IcosahedronGeometry(0.45, 0), 0x3f8f4a, x - 1.6, 0.85, z, g);
   const desk = {
-    screenMat, owner: null,
+    screenMat, padMat, pad, owner: null,
     seat: { pos: v(x, cz), facing: Math.PI, pose: 'sit', lane: row.lane, approach: [v(x + 1, cz)] },
     stand: { pos: v(x + 1, cz), facing: 0, pose: 'wave', lane: row.lane, approach: [] },
   };
@@ -265,8 +324,7 @@ function makeDesk(x, row) {
 }
 
 // Whiteboard + plants on the left side
-box(0.06, 1.3, 3.2, 0xffffff, -14.95, 1.6, 3.5);
-box(0.08, 1.4, 3.3, 0x777777, -14.98, 1.6, 3.5);
+const board = [box(0.06, 1.3, 3.2, 0xffffff, -14.95, 1.6, 3.5), box(0.08, 1.4, 3.3, 0x777777, -14.98, 1.6, 3.5)];
 for (const [x, z] of [[-13.8, 9.2], [0.5, -9], [3.2, 9]]) {
   cyl(0.25, 0.2, 0.55, 0x8a5a3b, x, 0.27, z);
   mesh(new THREE.IcosahedronGeometry(0.55, 0), 0x3f8f4a, x, 0.95, z);
@@ -371,23 +429,33 @@ class Agent {
       new THREE.MeshBasicMaterial({ color: 0x34d17a, transparent: true, opacity: 0.3, depthWrite: false }));
     this.light.add(this.halo);
 
-    this.labelEl = document.createElement('div');
-    this.labelEl.className = 'label';
-    this.labelEl.innerHTML = '<div class="tag"><span class="dot"></span><span class="nm"></span></div><div class="tool"></div>';
+    const el = (tag, cls, parent) => { const n = document.createElement(tag); n.className = cls; parent?.appendChild(n); return n; };
+    this.labelEl = el('div', 'label none');
+    this.stackEl = el('div', 'stack', this.labelEl);
+    const tag = el('div', 'tag', this.stackEl);
+    this.dotEl = el('span', 'dot', tag);
+    this.nameEl = el('span', 'nm', tag);
+    this.toolEl = el('div', 'tool', this.stackEl);
     this.label = new CSS2DObject(this.labelEl);
-    this.label.position.set(0, 2.35 + (labelCount++ % 3) * 0.4, 0); b.add(this.label);
+    this.label.center.set(0.5, 1);                 // the tag sits above its anchor point
+    this.label.position.set(0, 2.3, 0); this.root.add(this.label);   // on the root: no bobbing
+    this.tagged = false; this.shift = 0;
 
     this.pose = {}; // current joint values, blended toward targets
     this.path = []; this.spot = null; this.atSpot = false; this.status = null; this.desk = null;
     scene.add(this.root);
   }
 
-  setInfo(session, displayName) {
+  setInfo(session) {
     this.session = session;
-    this.labelEl.querySelector('.nm').textContent = matchMedia('(max-width: 600px)').matches ? String(displayName).split(' ')[0] : displayName;
-    this.labelEl.querySelector('.dot').className = 'dot ' + session.status;
-    this.labelEl.querySelector('.tool').textContent = session.task && session.status !== 'idle' ? session.task : '';
-    const c = STATUS_COLORS[session.status] ?? STATUS_COLORS.idle;
+    const busy = isBusy(session);
+    this.tagged = busy;
+    this.labelEl.classList.toggle('none', !busy);
+    this.nameEl.textContent = session.name;
+    this.dotEl.className = 'dot ' + session.status;
+    this.toolEl.textContent = busy ? joinDot(session.status === 'waiting' ? 'Needs you' : session.task, session.product) : '';
+    this.toolEl.style.setProperty('--pc', productColor(session.product));
+    const c = STATUS_COLORS[session.status];
     this.light.material.color.setHex(c);
     this.halo.material.color.setHex(c);
   }
@@ -455,6 +523,8 @@ class Agent {
 
   dispose() {
     scene.remove(this.root);
+    this.root.traverse((o) => o.geometry?.dispose());
+    this.light.material.dispose(); this.halo.material.dispose();
     this.label.removeFromParent();
     this.labelEl.remove();
   }
@@ -502,16 +572,18 @@ function claim(agent, list, fallbackCenter) {
   return { pos: v(fallbackCenter.x + Math.cos(a) * r, fallbackCenter.z + Math.sin(a) * r), facing: Math.random() * 6, pose: 'stand', lane: fallbackCenter.lane, approach: [], temp: true };
 }
 
-function assignDesk(agent) {
-  if (agent.desk) return agent.desk;
-  const fi = FIXED_IDS.indexOf(agent.id);
-  agent.desk = (fi >= 0 && desks[fi]) || desks.find((d) => !d.owner) || desks[agents.size % desks.length];
-  if (!agent.desk.owner) agent.desk.owner = agent.id;
-  return agent.desk;
+// One desk per character: the 12 company agents have a fixed one, extra copies ("Developer 2") take a free one.
+function assignDesks(sessions) {
+  const used = new Set(), want = new Map();
+  const give = (s, d) => { if (d && !used.has(d)) { used.add(d); want.set(s.key, d); } };
+  for (const s of sessions) give(s, desks[FIXED_IDS.indexOf(s.key)]);
+  for (const s of sessions) if (!want.has(s.key)) give(s, agents.get(s.key)?.desk);
+  for (const s of sessions) if (!want.has(s.key)) give(s, desks.find((d) => !used.has(d)));
+  return want;
 }
 
 function spotFor(agent, status) {
-  const desk = assignDesk(agent);
+  const desk = agent.desk;
   switch (status) {
     case 'working': return desk.seat;
     case 'waiting': return desk.stand;
@@ -526,25 +598,72 @@ function setSpot(agent, spot, instant) {
   if (instant) agent.placeAt(spot); else agent.goTo(spot);
 }
 
+// ---------------------------------------------------------------- data -> words and colours
+const STATUSES = ['working', 'waiting', 'idle', 'done'];
+const isBusy = (s) => s.status === 'working' || s.status === 'waiting';
+const joinDot = (...parts) => parts.filter((p) => p && p !== '-').join(' · ');
+const KNOWN_COLORS = new Map([['App 1', '#4f9de0'], ['Game 1', '#4fbf6b'], ['Game 2', '#e0a84f'], ['Game 3', '#d94f8a'],
+  ['Game 4', '#9b6fe0'], ['Office', '#2bb3a0'], ['Tool 1', '#e0604f'], ['Company', '#9aa0a8'], ['-', '#5c6472'], ['', '#5c6472']]);
+function productColor(code) {          // same code, same colour, also for codes added later
+  return KNOWN_COLORS.get(code) ?? '#' + new THREE.Color().setHSL((hash(code) % 360) / 360, 0.65, 0.62).getHexString();
+}
+const nowSec = () => Date.now() / 1000;
+function duration(since) {
+  const m = Math.max(0, Math.floor((nowSec() - since) / 60));
+  if (m < 1) return 'under 1 min';
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+}
+function ago(ts) {
+  const m = Math.max(0, Math.floor((nowSec() - ts) / 60));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  return m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`;
+}
+const text = (v) => (typeof v === 'string' ? v : '');
+const stamp = (v) => (Number.isFinite(v) && v > 0 ? v : 0);
+// Extra copies get a new id when the set of agents changes ("dev-2-abcd"): drop the tag, so the character stays.
+const keyOf = (id) => id.replace(/^([a-z]+-\d+)-[0-9a-f]{4}$/, '$1');
+function cleanAgents(list) {
+  const out = new Map();
+  for (const a of Array.isArray(list) ? list : []) {
+    if (!a || !a.id) continue;
+    const id = String(a.id), key = keyOf(id);
+    out.set(key, { key, id, name: text(a.name) || id, role: text(a.role), task: text(a.task), product: text(a.product),
+      status: STATUSES.includes(a.status) ? a.status : 'idle', since: stamp(a.since) });
+  }
+  return [...out.values()];
+}
+const cleanRecent = (list) => (Array.isArray(list) ? list : [])
+  .filter((r) => r && text(r.name) && stamp(r.ts)).map((r) => ({ name: r.name, product: text(r.product), ts: r.ts })).slice(0, 5);
+
 // ---------------------------------------------------------------- sessions -> scene
-let liveSessions = [], demoOn = false, demoSessions = [], lastUpdated = null;
-const orderOf = (s) => { const i = FIXED_IDS.indexOf(s.id); return i < 0 ? 100 : i; };
+let liveSessions = [], liveRecent = [], demoOn = false, demoSessions = [], demoRecent = [], lastUpdated = null;
+let firstRender = true;
+const orderOf = (s) => { const i = FIXED_IDS.indexOf(s.key); return i < 0 ? 100 : i; };
+const current = () => (demoOn ? demoSessions : liveSessions).slice().sort((a, b) => orderOf(a) - orderOf(b));
+// Who needs the CEO, longest wait first.
+const waitingList = (all) => all.filter((s) => s.status === 'waiting').sort((a, b) => (a.since || Infinity) - (b.since || Infinity));
 
 function render() {
-  const all = (demoOn ? demoSessions : liveSessions).slice().sort((a, b) => orderOf(a) - orderOf(b));
-  const sessions = all.slice(0, 12); // 12 desks = 12 characters in the office
-  const ids = new Set(sessions.map((s) => s.id));
-  for (const [id, a] of agents) {
-    if (ids.has(id)) continue;
-    for (const [s, owner] of taken) if (owner === id) taken.delete(s);
-    if (a.desk && a.desk.owner === id) a.desk.owner = null;
-    a.dispose(); agents.delete(id);
+  const all = current();
+  // 12 desks = 12 characters in the office. Busy agents get in first.
+  const sessions = all.slice().sort((a, b) => isBusy(b) - isBusy(a)).slice(0, 12).sort((a, b) => orderOf(a) - orderOf(b));
+  const keys = new Set(sessions.map((s) => s.key));
+  for (const [key, a] of agents) {
+    if (keys.has(key)) continue;
+    for (const [spot, owner] of taken) if (owner === key) taken.delete(spot);
+    a.dispose(); agents.delete(key);
   }
+  if (focusId && !keys.has(focusId)) focusId = null;
+  const want = assignDesks(sessions);
+  for (const d of desks) d.owner = null;
   for (const s of sessions) {
-    let a = agents.get(s.id), fresh = false;
-    if (!a) { a = new Agent(s); agents.set(s.id, a); fresh = true; }
-    a.setInfo(s, displayName(s));
-    if (fresh || a.status !== s.status) {
+    let a = agents.get(s.key), fresh = false;
+    if (!a) { a = new Agent({ id: s.key }); agents.set(s.key, a); fresh = true; }
+    const desk = want.get(s.key), moved = a.desk !== desk;
+    a.desk = desk; desk.owner = s.key;
+    a.setInfo(s);
+    if (fresh || moved || a.status !== s.status) {
       a.status = s.status;
       const spot = spotFor(a, s.status);
       if (fresh) {
@@ -558,38 +677,83 @@ function render() {
   for (const d of desks) {
     const owner = d.owner && agents.get(d.owner);
     const on = owner && owner.status === 'working';
-    d.screenMat.emissive.setHex(on ? 0x2f7bd6 : owner ? 0x0c1f38 : 0x000000);
+    const color = on ? productColor(owner.session.product) : null;
+    d.screenMat.emissive.set(color ?? (owner ? '#0c1f38' : '#000000'));
+    d.pad.visible = !!on;
+    if (on) { d.padMat.color.set(color); d.padMat.emissive.set(color).multiplyScalar(0.35); }
   }
-  renderList(all);
+  renderPanel();
 }
-let firstRender = true;
 
-const listEl = document.getElementById('list');
-const displayName = (s) => s.name || s.id;
-const lineOf = (s) => [s.task, s.product && s.product !== '-' ? s.product : ''].filter(Boolean).join(' · ');
-function renderList(sessions) {
-  if (!sessions.length) {
-    listEl.innerHTML = `<div class="empty">${demoOn ? 'Starting demo…' : 'No data yet.'}</div>`;
-    return;
-  }
-  listEl.innerHTML = '';
-  for (const s of sessions) {
-    const row = document.createElement('div');
-    row.className = 'agent';
-    row.innerHTML = `<span class="dot ${s.status}"></span><div class="meta"><div class="name"><span class="nm"></span></div><div class="task"></div><div class="sub"></div></div>`;
-    row.querySelector('.nm').textContent = displayName(s);
-    row.querySelector('.task').textContent = lineOf(s);
-    row.querySelector('.sub').textContent = [s.status, s.role].filter(Boolean).join(' · ');
-    row.title = [s.role, lineOf(s)].filter(Boolean).join('\n');
-    row.onclick = () => { focusId = s.id; };
-    listEl.appendChild(row);
-  }
+// ---------------------------------------------------------------- yellow bar and list panel
+const busyHead = document.getElementById('busyHead'), busyEl = document.getElementById('busy'), emptyEl = document.getElementById('empty');
+const idleBox = document.getElementById('idleBox'), idleEl = document.getElementById('idle'), recentEl = document.getElementById('recent');
+const shown = new Map(); // element -> what it shows now, so it is rebuilt only on a change (taps are not lost)
+function fill(el, data, build) {
+  const sig = JSON.stringify(data);
+  if (shown.get(el) === sig) return;
+  shown.set(el, sig);
+  el.replaceChildren(...build(data));
 }
+function div(cls, content) {
+  const d = document.createElement('div');
+  d.className = cls;
+  if (content !== undefined) d.textContent = content;
+  return d;
+}
+function agentRow(r) {
+  const row = div('agent'), meta = div('meta'), task = div('task');
+  row.setAttribute('role', 'button'); row.tabIndex = 0;
+  const dot = document.createElement('span'); dot.className = 'dot ' + r.status;
+  if (r.pill) { const pill = document.createElement('span'); pill.className = 'pill'; pill.style.setProperty('--pc', r.pill); task.append(pill); }
+  if (r.line) task.append(r.line);
+  meta.append(div('name', r.name), task, div('sub', r.sub));
+  row.append(dot, meta);
+  row.title = r.title;
+  row.onclick = () => focusAgent(r.key);
+  row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusAgent(r.key); } };
+  return row;
+}
+const rowData = (s) => {
+  const busy = isBusy(s);
+  return {
+    key: s.key, name: s.name, status: s.status, title: joinDot(s.role, s.task, s.product),
+    pill: busy && s.product && s.product !== '-' ? productColor(s.product) : '',
+    line: busy ? joinDot(s.status === 'waiting' ? 'Waiting for you' : s.task, s.product) : joinDot(s.status, s.role),
+    sub: busy && s.since ? duration(s.since) : '',
+  };
+};
+
+function renderBar(waiting) {
+  const first = waiting[0];
+  alertEl.hidden = !first;
+  if (!first) return;
+  const more = waiting.length > 1 ? ` · +${waiting.length - 1} more` : '';
+  alertEl.textContent = `✋ ${joinDot(`${first.name} is waiting for you`, first.product)}${more} ›`;
+  alertEl.onclick = () => focusAgent(first.key);
+}
+
+function renderPanel() {
+  const all = current();
+  const waiting = waitingList(all), busy = [...waiting, ...all.filter((s) => s.status === 'working')];
+  const idle = all.filter((s) => !isBusy(s));
+  renderBar(waiting);
+  emptyEl.hidden = all.length > 0;
+  emptyEl.textContent = demoOn ? 'Starting demo…' : 'No data yet.';
+  busyHead.hidden = !all.length;
+  busyHead.textContent = `Working now (${busy.length})`;
+  fill(busyEl, busy.map(rowData), (rows) => rows.map(agentRow));
+  idleBox.hidden = !idle.length;
+  idleBox.querySelector('summary').textContent = `Idle (${idle.length})`;
+  fill(idleEl, idle.map(rowData), (rows) => rows.map(agentRow));
+  const recent = (demoOn ? demoRecent : liveRecent).map((r) => joinDot(`${r.name} finished ${r.product && r.product !== '-' ? r.product : 'a task'}`, ago(r.ts)));
+  fill(recentEl, recent, (lines) => (lines.length ? [div('head', 'Recent'), ...lines.map((l) => div('', l))] : []));
+}
+setInterval(renderPanel, 30000); // keeps "25 min" and "10 min ago" current
 
 // ---------------------------------------------------------------- company data (polling)
 const connEl = document.getElementById('conn');
-function setConn(ok, text) { connEl.className = ok ? 'ok' : ''; connEl.querySelector('span').textContent = text; }
-const STATUSES = ['working', 'waiting', 'idle', 'done'];
+function setConn(ok, msg) { connEl.className = ok ? 'ok' : ''; connEl.querySelector('span').textContent = msg; }
 function showStamp() {
   if (demoOn) return setConn(true, 'Demo mode, fake data');
   if (!lastUpdated) return;
@@ -602,18 +766,17 @@ async function poll() {
     const r = await fetch('../data/office.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    liveSessions = (data.agents || []).filter((a) => a && a.id).map((a) => ({ ...a, status: STATUSES.includes(a.status) ? a.status : 'idle' }));
+    liveSessions = cleanAgents(data.agents);
+    liveRecent = cleanRecent(data.recent);
     lastUpdated = data.updated || '';
     if (!demoOn) { showStamp(); render(); }
   } catch (e) { if (!demoOn) setConn(false, 'Company mode, cannot load data'); }
 }
-poll();
-setInterval(poll, 20000);
 
 // ---------------------------------------------------------------- demo mode
 const DEMO = [['ops', 'Ops Manager'], ['dev', 'Developer'], ['designer', 'Designer'], ['qa', 'QA'], ['gamedesigner', 'Game Designer'],
   ['planner', 'Product Planner'], ['researcher', 'Market Researcher'], ['growth', 'Growth Manager'], ['techartist', 'Technical Artist'],
-  ['animfeel', 'Animation and Feel'], ['audio', 'Audio Designer'], ['perf', 'Performance Engineer']];
+  ['animfeel', 'Animation and Feel'], ['audio', 'Audio Designer'], ['dev-2', 'Developer 2']];
 const DEMO_TASKS = ['Planning', 'Building', 'Testing', 'Writing a plan', 'Checking speed'];
 let demoTimers = [];
 const demoBtn = document.getElementById('demoBtn');
@@ -621,19 +784,24 @@ const demoBtn = document.getElementById('demoBtn');
 function demoTick(i) {
   const s = demoSessions[i];
   const roll = Math.random();
-  let next = roll < 0.5 ? 'working' : roll < 0.68 ? 'waiting' : roll < 0.84 ? 'idle' : 'done';
-  if (next === s.status) next = STATUSES[(STATUSES.indexOf(next) + 1 + Math.floor(Math.random() * 3)) % 4];
+  let next = roll < 0.4 ? 'working' : roll < 0.5 ? 'waiting' : roll < 0.8 ? 'idle' : 'done';
+  if (next === s.status) next = s.status === 'working' ? 'done' : 'working';
+  if (s.status === 'working' && !isBusy({ status: next })) demoRecent = [{ name: s.name, product: s.product, ts: nowSec() }, ...demoRecent].slice(0, 5);
   s.status = next;
   s.task = next === 'idle' ? 'No task' : DEMO_TASKS[Math.floor(Math.random() * DEMO_TASKS.length)];
+  s.since = isBusy(s) ? nowSec() : 0;
   render();
-  demoTimers[i] = setTimeout(() => demoTick(i), 5000 + Math.random() * 6000);
+  demoTimers[i] = setTimeout(() => demoTick(i), 8000 + Math.random() * 12000);
 }
 
 function startDemo() {
   demoOn = true;
-  demoSessions = DEMO.map(([id, name], i) => ({ id, name, role: 'Demo', product: 'App ' + (1 + (i % 3)), task: DEMO_TASKS[i % DEMO_TASKS.length], status: STATUSES[i % 4] }));
+  const first = ['working', 'working', 'waiting', 'working', 'idle', 'idle', 'done', 'idle', 'done', 'idle', 'idle', 'working'];
+  demoSessions = cleanAgents(DEMO.map(([id, name], i) => ({ id, name, role: 'Demo', product: ['Company', 'Game 2', 'Game 3', 'App 1'][i % 4],
+    task: DEMO_TASKS[i % DEMO_TASKS.length], status: first[i], since: nowSec() - 60 * (5 + i * 7) })));
+  demoRecent = [{ name: 'QA', product: 'App 1', ts: nowSec() - 600 }, { name: 'Developer', product: 'Game 2', ts: nowSec() - 1920 }];
   render(); showStamp();
-  demoTimers = demoSessions.map((_, i) => setTimeout(() => demoTick(i), 2500 + i * 1000));
+  demoTimers = demoSessions.map((_, i) => setTimeout(() => demoTick(i), 12000 + i * 2500));
   demoBtn.textContent = 'Stop demo mode'; demoBtn.classList.add('on');
 }
 function stopDemo() {
@@ -642,31 +810,108 @@ function stopDemo() {
   showStamp(); render();
 }
 demoBtn.onclick = () => (demoOn ? stopDemo() : startDemo());
-if (new URLSearchParams(location.search).has('demo')) startDemo();
 
 // ---------------------------------------------------------------- list panel (collapsible)
-const hud = document.getElementById('hud'), toggle = document.getElementById('toggle');
-function setMin(min) { hud.classList.toggle('min', min); toggle.setAttribute('aria-expanded', String(!min)); toggle.innerHTML = min ? '&#9652;' : '&#9662;'; }
+const toggle = document.getElementById('toggle');
+function setMin(min) { hud.classList.toggle('min', min); toggle.setAttribute('aria-expanded', String(!min)); toggle.textContent = min ? '▴' : '▾'; }
 toggle.onclick = () => setMin(!hud.classList.contains('min'));
-setMin(matchMedia('(max-width: 600px)').matches);
+// The free area changes when the panel or the yellow bar changes size.
+const sizes = new ResizeObserver(() => { if (atHome) fitCamera(); });
+sizes.observe(hud); sizes.observe(alertEl);
+
+fitCamera();
+poll();
+setInterval(poll, 20000);
+if (new URLSearchParams(location.search).has('demo')) startDemo();
+
+// ---------------------------------------------------------------- name tags never cover each other
+const leads = document.getElementById('leads');
+const anchor = new THREE.Vector3();
+let tagOrder = [];
+function obstacles() {
+  return [hud, alertEl, homeBtn, document.getElementById('help')]
+    .map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+}
+const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+function declutter() {
+  const fixed = obstacles(), items = [], lines = [];
+  for (const [key, a] of agents) {
+    if (!a.tagged) continue;
+    a.label.getWorldPosition(anchor).project(camera);
+    const x = (anchor.x + 1) / 2 * innerWidth, y = (1 - anchor.y) / 2 * innerHeight;
+    const hiddenSpot = anchor.z > 1 || x < 0 || x > innerWidth || y < 0 || y > innerHeight + 30
+      || fixed.some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
+    a.labelEl.classList.toggle('off', hiddenSpot);
+    if (!hiddenSpot) items.push({ key, a, x, y, w: a.stackEl.offsetWidth, h: a.stackEl.offsetHeight });
+  }
+  // Front (lowest on screen) first. Two tags swap turns only on a clear difference, so they do not flicker.
+  const byKey = new Map(items.map((i) => [i.key, i]));
+  tagOrder = tagOrder.filter((k) => byKey.has(k));
+  for (const i of items) if (!tagOrder.includes(i.key)) tagOrder.push(i.key);
+  for (let n = 0; n < tagOrder.length; n++) for (let m = 0; m + 1 < tagOrder.length - n; m++) {
+    if (byKey.get(tagOrder[m + 1]).y > byKey.get(tagOrder[m]).y + 10) [tagOrder[m], tagOrder[m + 1]] = [tagOrder[m + 1], tagOrder[m]];
+  }
+  const placed = [...fixed];
+  for (const key of tagOrder) {
+    const it = byKey.get(key);
+    const left = Math.min(Math.max(it.x - it.w / 2, 2), innerWidth - it.w - 2);
+    const at = (dy) => ({ left, right: left + it.w, top: it.y - it.h + dy, bottom: it.y + dy });
+    const free = (dy) => { const b = at(dy); return b.top >= 0 && b.bottom <= innerHeight && !placed.some((p) => overlaps(b, p)); };
+    // Candidate shifts: none, or just above / below something already there. Take the shortest free one.
+    const options = [0];
+    for (const p of placed) options.push(p.top - 3 - it.y, p.bottom + 3 - (it.y - it.h));
+    const best = options.filter(free).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+    if (best === undefined) { it.a.labelEl.classList.add('off'); continue; }
+    const dy = it.a.shift && free(it.a.shift) && Math.abs(it.a.shift) <= Math.abs(best) + 8 ? it.a.shift : best;
+    it.a.shift = dy;
+    it.a.stackEl.style.transform = `translate(${Math.round(left - (it.x - it.w / 2))}px, ${Math.round(dy)}px)`;
+    placed.push(at(dy));
+    if (Math.abs(dy) > 6) lines.push([it.x, it.y, it.x, dy < 0 ? it.y + dy : it.y + dy - it.h]);
+  }
+  while (leads.childElementCount > lines.length) leads.lastChild.remove();
+  while (leads.childElementCount < lines.length) leads.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'line'));
+  lines.forEach((l, i) => ['x1', 'y1', 'x2', 'y2'].forEach((k, j) => leads.children[i].setAttribute(k, l[j].toFixed(1))));
+}
 
 // ---------------------------------------------------------------- loop
-let focusId = null;
 const clock = new THREE.Clock();
-renderer.domElement.addEventListener('pointerdown', () => { focusId = null; });
+// Any touch on the office stops following an agent and keeps the camera where the user puts it.
+const userMoves = () => { focusId = null; leaveHome(); };
+let press = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { focusId = null; press = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) > 6) userMoves(); });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { press = null; });
+renderer.domElement.addEventListener('wheel', userMoves, { passive: true });
+// Looking from a side (phone view): lower that wall so it does not hide the office.
+function cutaway() {
+  const az = controls.getAzimuthalAngle();
+  const low = (wall, cut) => { wall.scale.y = cut ? 0.15 : 1; wall.position.y = cut ? 0.24 : 1.6; };
+  const left = az < -55 * RAD;
+  low(leftWall, left); low(rightWall, az > 55 * RAD);
+  for (const m of board) m.visible = !left;
+}
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   for (const a of agents.values()) a.update(dt, t);
   lamp.material.emissiveIntensity = 0.6 + Math.sin(t * 0.5) * 0.05;
   const f = focusId && agents.get(focusId);
-  if (f) {
-    const goal = f.root.position.clone().setY(1);
-    const delta = goal.clone().sub(controls.target).multiplyScalar(Math.min(1, dt * 4));
-    controls.target.add(delta); camera.position.add(delta);
+  if (f) {                             // glide to the agent, zoom in, centre it in the free area
+    const k = Math.min(1, dt * 4);
+    const offset = camera.position.clone().sub(controls.target);
+    const distance = offset.length();
+    offset.setLength(distance + ((phone.matches ? 17 : 14) - distance) * k);
+    controls.target.lerp(f.root.position.clone().setY(1), k);
+    camera.position.copy(controls.target).add(offset);
+    const r = freeRect();
+    view.x += (innerWidth / 2 - (r.x0 + r.x1) / 2 - view.x) * k;
+    view.y += (innerHeight / 2 - (r.y0 + r.y1) / 2 - view.y) * k;
+    applyView();
   }
   controls.update();
+  cutaway();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
+  declutter();
 });
 window.__agentOffice = { agents, startDemo, stopDemo, camera, controls }; // handy for debugging in DevTools
 </script>

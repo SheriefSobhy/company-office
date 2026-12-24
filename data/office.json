@@ -1,101 +1,110 @@
 {
-  "updated": "2026-12-24T18:11:15Z",
-  "agents": [
-    {
-      "id": "ops",
-      "name": "Ops Manager",
-      "role": "Runs the company day",
-      "status": "working",
-      "task": "Planning",
-      "product": "App 1"
-    },
-    {
-      "id": "dev",
-      "name": "Developer",
-      "role": "Builds the apps",
-      "status": "working",
-      "task": "Building",
-      "product": "Company"
-    },
-    {
-      "id": "designer",
-      "name": "Designer",
-      "role": "UI and look",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "qa",
-      "name": "QA",
-      "role": "Tests before merge",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "gamedesigner",
-      "name": "Game Designer",
-      "role": "Game plans",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "planner",
-      "name": "Product Planner",
-      "role": "App and SaaS plans",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "researcher",
-      "name": "Market Researcher",
-      "role": "Finds ideas",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "growth",
-      "name": "Growth Manager",
-      "role": "Finds users",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "techartist",
-      "name": "Technical Artist",
-      "role": "Art in the engine",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "animfeel",
-      "name": "Animation and Feel",
-      "role": "Motion and game feel",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "audio",
-      "name": "Audio Designer",
-      "role": "Sound and mix",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    },
-    {
-      "id": "perf",
-      "name": "Performance Engineer",
-      "role": "Speed and memory",
-      "status": "idle",
-      "task": "No task",
-      "product": "-"
-    }
-  ]
+ "updated": "2026-12-24T18:23:00Z",
+ "agents": [
+  {
+   "id": "ops",
+   "name": "Ops Manager",
+   "role": "Runs the company day",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "dev",
+   "name": "Developer",
+   "role": "Builds the apps",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "role": "UI and look",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "qa",
+   "name": "QA",
+   "role": "Tests before merge",
+   "status": "working",
+   "task": "Testing",
+   "product": "Office"
+  },
+  {
+   "id": "gamedesigner",
+   "name": "Game Designer",
+   "role": "Game plans",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "planner",
+   "name": "Product Planner",
+   "role": "App and SaaS plans",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "researcher",
+   "name": "Market Researcher",
+   "role": "Finds ideas",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "growth",
+   "name": "Growth Manager",
+   "role": "Finds users",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "techartist",
+   "name": "Technical Artist",
+   "role": "Art in the engine",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "animfeel",
+   "name": "Animation and Feel",
+   "role": "Motion and game feel",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "audio",
+   "name": "Audio Designer",
+   "role": "Sound and mix",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
+  }
+ ],
+ "runs": {
+  "24380cbe:a-ab57c11f8ec00b02a": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Office",
+   "ts": 1798136579
+  }
+ }
 }

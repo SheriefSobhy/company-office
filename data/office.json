@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:21:09Z",
+ "updated": "2026-12-24T21:28:24Z",
  "agents": [
   {
    "id": "ops",
@@ -12,15 +12,6 @@
   {
    "id": "dev",
    "name": "Developer",
-   "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Office",
-   "since": 1798146031
-  },
-  {
-   "id": "dev-2-fd52",
-   "name": "Developer 2",
    "role": "Builds the apps",
    "status": "working",
    "task": "Building",
@@ -98,9 +89,22 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "recent": [
+  {
+   "name": "Developer",
+   "product": "Office",
+   "ts": 1798147704
+  },
   {
    "name": "QA",
    "product": "Office",
@@ -108,14 +112,6 @@
   }
  ],
  "runs": {
-  "24380cbe:a-a2d9c05593bc6e038": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Office",
-   "ts": 1798146031,
-   "since": 1798146031
-  },
   "24380cbe:a-a2c77f2c75c07c394": {
    "role": "dev",
    "status": "working",

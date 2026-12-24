@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:29:04Z",
+ "updated": "2026-12-24T18:29:08Z",
  "agents": [
   {
    "id": "ops",
@@ -10,8 +10,16 @@
    "product": "Company"
   },
   {
-   "id": "ops-2-fd52",
+   "id": "ops-2-6fd4",
    "name": "Ops Manager 2",
+   "role": "Runs the company day",
+   "status": "working",
+   "task": "Planning",
+   "product": "Company"
+  },
+  {
+   "id": "ops-3-6fd4",
+   "name": "Ops Manager 3",
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
@@ -88,14 +96,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "audio",
-   "name": "Audio Designer",
-   "role": "Sound and mix",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "runs": {
@@ -107,6 +107,13 @@
    "ts": 1798136834
   },
   "642c7ef0:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798136943
+  },
+  "dfe0c1b1:h-ops": {
    "role": "ops",
    "status": "working",
    "word": "planning",

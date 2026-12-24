@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:07:41Z",
+ "updated": "2026-12-24T19:10:08Z",
  "agents": [
   {
    "id": "ops",
@@ -7,7 +7,17 @@
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
-   "product": "Company"
+   "product": "Company",
+   "since": 1798139260
+  },
+  {
+   "id": "ops-2-6fd4",
+   "name": "Ops Manager 2",
+   "role": "Runs the company day",
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798139406
   },
   {
    "id": "dev",
@@ -15,7 +25,8 @@
    "role": "Builds the apps",
    "status": "working",
    "task": "Building",
-   "product": "Office"
+   "product": "Office",
+   "since": 1798138877
   },
   {
    "id": "designer",
@@ -31,15 +42,17 @@
    "role": "Tests before merge",
    "status": "working",
    "task": "Testing",
-   "product": "Game 2"
+   "product": "Game 2",
+   "since": 1798137607
   },
   {
-   "id": "qa-2-fd52",
+   "id": "qa-2-6fd4",
    "name": "QA 2",
    "role": "Tests before merge",
    "status": "working",
    "task": "Testing",
-   "product": "Company"
+   "product": "Company",
+   "since": 1798139116
   },
   {
    "id": "gamedesigner",
@@ -88,17 +101,24 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "audio",
-   "name": "Audio Designer",
-   "role": "Sound and mix",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
+ "recent": [],
  "runs": {
+  "dfe0c1b1:a-a262c96d584e97872": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Game 2",
+   "ts": 1798137607
+  },
+  "dfe0c1b1:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798139260
+  },
   "24380cbe:a-ae981d722cd8a2aba": {
    "role": "dev",
    "status": "working",
@@ -115,19 +135,13 @@
    "ts": 1798139116,
    "since": 1798139116
   },
-  "dfe0c1b1:a-a262c96d584e97872": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Game 2",
-   "ts": 1798137607
-  },
-  "dfe0c1b1:h-ops": {
+  "24380cbe:h-ops": {
    "role": "ops",
    "status": "working",
    "word": "planning",
    "product": "Company",
-   "ts": 1798139260
+   "ts": 1798139406,
+   "since": 1798139406
   }
  }
 }

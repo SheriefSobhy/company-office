@@ -153,7 +153,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1b1f27);
 scene.fog = new THREE.Fog(0x1b1f27, 70, 130);
 
-const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 300);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 1, 400);   // near 1: no flicker on the flat ground outside
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.minPolarAngle = Math.PI * 0.12;               // never fully top-down
@@ -217,7 +217,8 @@ function leaveHome() { atHome = false; homeBtn.hidden = false; }
 function focusAgent(key) { focusId = key; leaveHome(); }
 homeBtn.onclick = goHome;
 
-scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 0.9));
+const hemi = new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 0.9);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
 sun.position.set(10, 22, 12);
 sun.castShadow = true;
@@ -277,6 +278,123 @@ box(0.3, 3.2, 20, 0xded8cc, 15.15, 1.6, 0);     // right wall
 for (let x = -12; x <= 12; x += 6) {                              // windows
   box(4, 1.4, 0.05, mat(0xa9d4ff, { emissive: 0x6b9ccc, emissiveIntensity: 0.6 }), x, 1.9, -9.98);
 }
+
+// ---------------------------------------------------------------- outside: lawn, road, cars, trees, lamps, neighbours
+// Kept cheap for phones: instanced shapes, shared materials, no shadows cast, no extra lights, nothing downloaded.
+const flat = (extra) => new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true, ...extra });
+const paint = flat({});                               // white base, each instance has its own colour
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
+const crownGeo = new THREE.IcosahedronGeometry(1, 0), trunkGeo = new THREE.CylinderGeometry(0.18, 0.24, 1, 6);
+const dummy = new THREE.Object3D(), tint = new THREE.Color();
+// items: [x, y, z, width, height, depth, colour]
+function many(geo, material, items, parent = scene) {
+  const m = new THREE.InstancedMesh(geo, material, items.length);
+  items.forEach(([x, y, z, w, h, d, c], i) => {
+    dummy.position.set(x, y, z); dummy.scale.set(w, h, d); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+    if (c !== undefined) m.setColorAt(i, tint.set(c));
+  });
+  parent.add(m);
+  return m;
+}
+const slab = (w, d, y, x, z, c) => { const m = mesh(new THREE.PlaneGeometry(w, d), mat(c), x, y, z); m.rotation.x = -Math.PI / 2; m.castShadow = false; return m; };
+slab(600, 600, -0.3, 0, 0, 0x6f9a55);                                    // grass
+slab(36, 26, -0.22, 0, 0, 0xaaa8a2);                                     // pavement around the office
+slab(4, 6, -0.215, 7, 15, 0xaaa8a2);                                     // path to the street
+slab(600, 1.6, -0.21, 0, 17.2, 0xb8b5ad); slab(600, 1.6, -0.21, 0, 25.8, 0xb8b5ad);   // sidewalks
+slab(600, 7, -0.2, 0, 21.5, 0x41454d);                                   // road
+many(unitBox, flat({ color: 0xe8e4d2 }), Array.from({ length: 41 }, (_, i) => [(i - 20) * 6, -0.19, 21.5, 2.4, 0.01, 0.18]));
+
+// Things that stand up are grouped by side; a side is hidden when the camera looks from there, so it never blocks the office.
+const sides = [[0, -1], [-1, 0], [1, 0]].map(([x, z]) => { const g = new THREE.Group(); g.userData.dir = [x, z]; scene.add(g); return g; });
+const [backSide, leftSide, rightSide] = sides;
+function trees(list, parent) {
+  many(trunkGeo, mat(0x7a5236), list.map(([x, z, k]) => [x, 0.6 * k - 0.3, z, k, 1.2 * k, k]), parent);
+  many(crownGeo, paint, list.map(([x, z, k], i) => [x, 1.75 * k - 0.3, z, k, 1.15 * k, k, [0x3f8f4a, 0x55a04f, 0x34794a][i % 3]]), parent);
+}
+trees(Array.from({ length: 10 }, (_, i) => [-24 + i * 5.3, -15.5 - (i % 3), 1.1 + (i % 2) * 0.3]), backSide);
+trees(Array.from({ length: 6 }, (_, i) => [-21.5 - (i % 2) * 2, -11 + i * 4.6, 1 + (i % 3) * 0.15]), leftSide);
+trees(Array.from({ length: 6 }, (_, i) => [27 + (i % 2) * 3, -14 + i * 5.2, 1.1 + (i % 2) * 0.25]), rightSide);
+trees(Array.from({ length: 13 }, (_, i) => [-42 + i * 7 + (i % 3), 30 + (i % 4) * 1.6, 1 + (i % 3) * 0.2]), scene);   // across the road, far enough
+many(crownGeo, paint, [-15, -12, -9, -6, -3, 0, 3, 12, 15].map((x, i) => [x, -0.05, 14.6, 0.55, 0.45, 0.55, [0x4c9a4a, 0x5fa857][i % 2]]));  // bushes
+
+const nightGlass = flat({ color: 0x3d5a78, emissive: 0xffc870, emissiveIntensity: 0 });
+function buildings(list, parent) {                    // [x, z, width, height, depth, colour]
+  many(unitBox, paint, list.map(([x, z, w, h, d, c]) => [x, h / 2 - 0.3, z, w, h, d, c]), parent);
+  many(unitBox, flat({ color: 0x5b5f68 }), list.map(([x, z, w, h, d]) => [x, h - 0.2, z, w + 0.4, 0.3, d + 0.4]), parent); // roof edge
+  const lit = [], dark = [];
+  list.forEach(([x, z, w, h, d], n) => {
+    for (let y = 1.2, row = 0; y < h - 1; y += 1.9, row++) {
+      for (let u = -w / 2 + 1.2, i = 0; u <= w / 2 - 1; u += 2, i++) ((n + row * 3 + i * 5) % 7 < 4 ? lit : dark).push([x + u, y, z + d / 2 + 0.03, 1, 1, 0.06]);
+      for (let u = -d / 2 + 1.2, i = 0; u <= d / 2 - 1; u += 2, i++) {
+        const wallX = x < 0 ? x + w / 2 + 0.03 : x - w / 2 - 0.03;    // the side wall that looks toward the office
+        ((n * 3 + row + i * 2) % 7 < 4 ? lit : dark).push([wallX, y, z + u, 0.06, 1, 1]);
+      }
+    }
+  });
+  many(unitBox, nightGlass, lit, parent);
+  many(unitBox, flat({ color: 0x3d5a78 }), dark, parent);
+}
+buildings([[-34, -30, 9, 7, 8, 0xc98f6f], [-22, -34, 8, 11, 8, 0x8fa3b8], [-10, -29, 10, 6, 7, 0xd9c28f], [3, -35, 8, 9, 8, 0xb4796f],
+  [15, -30, 10, 7, 7, 0x93ad9b], [28, -35, 9, 12, 8, 0xa8a1bd], [-2, -52, 12, 14, 9, 0x8b95a5], [-28, -52, 10, 9, 8, 0xc7b3a0]], backSide);
+buildings([[-34, -13, 8, 6, 9, 0x93ad9b], [-37, 1, 9, 10, 9, 0xc98f6f], [-33, 13, 7, 4.5, 6, 0xd9c28f], [-52, -6, 10, 12, 10, 0x8fa3b8]], leftSide);
+buildings([[38, -18, 8, 8, 9, 0xd9c28f], [37, -3, 8, 5, 9, 0x8fa3b8], [39, 11, 9, 7, 8, 0xb4796f], [53, -8, 10, 11, 10, 0x93ad9b]], rightSide);
+
+const lampGlass = flat({ color: 0xfff3cf, emissive: 0xffd27a, emissiveIntensity: 0 });
+const lampXs = [-44, -32, -20, -8, 4, 16, 28, 40];
+many(unitBox, mat(0x3a3f4a), lampXs.flatMap((x) => [[x, 1.3, 26, 0.14, 3.2, 0.14], [x, 2.9, 25.6, 0.14, 0.14, 0.9]]));
+many(unitBox, lampGlass, lampXs.map((x) => [x, 2.75, 25.2, 0.45, 0.18, 0.45]));
+const pool = new THREE.MeshBasicMaterial({ color: 0xffc56b, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+many(new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2), pool, lampXs.map((x) => [x, -0.17, 24.4, 2.6, 1, 2.6]));
+
+// Cars: eight drive along the road, three are parked on the right of the office.
+const cars = [[0, 20, 6], [37, 20, 6], [71, 20, 6], [104, 20, 6], [18, 23, -5], [52, 23, -5], [88, 23, -5], [125, 23, -5]]
+  .map(([x0, z, speed], i) => ({ x0, z, speed, color: [0xd9534f, 0x4f86d9, 0xf0c24b, 0xe9e9ec][i % 4] }))
+  .concat([-6, -2.5, 4.5].map((z, i) => ({ parked: true, x: 22, z, color: [0x6fbf8a, 0xb0b6c2, 0xd9824f][i] })));
+const carPart = (material, per) => {
+  const m = new THREE.InstancedMesh(unitBox, material, cars.length * per.length);
+  cars.forEach((c, i) => per.forEach((_, j) => m.setColorAt(i * per.length + j, tint.set(c.color))));
+  m.frustumCulled = false; scene.add(m);
+  return { m, per };
+};
+const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+const carParts = [
+  carPart(white, [[0, 0.35, 0, 2.6, 0.55, 1.3], [-0.2, 0.83, 0, 1.4, 0.45, 1.2]]),        // body, cabin
+  carPart(mat(0x15161a), [[0.8, 0.08, 0, 0.5, 0.45, 1.42], [-0.8, 0.08, 0, 0.5, 0.45, 1.42]]),
+];
+const headlight = flat({ color: 0xfff6d8, emissive: 0xfff0c0, emissiveIntensity: 0 });
+carParts.push(carPart(headlight, [[1.31, 0.4, 0.4, 0.06, 0.16, 0.26], [1.31, 0.4, -0.4, 0.06, 0.16, 0.26]]));
+for (const part of carParts.slice(1)) part.m.instanceColor = null;
+function driveCars(t) {
+  cars.forEach((c, i) => {
+    const parked = !!c.parked, dir = parked ? 1 : Math.sign(c.speed);
+    const x = parked ? c.x : ((((c.x0 + c.speed * t + 70) % 140) + 140) % 140) - 70;
+    const angle = parked ? Math.PI / 2 : dir > 0 ? 0 : Math.PI, cos = Math.cos(angle), sin = Math.sin(angle);
+    for (const { m, per } of carParts) per.forEach(([px, py, pz, w, h, d], j) => {
+      dummy.position.set(x + px * cos + pz * sin, py - 0.3 + 0.1, c.z - px * sin + pz * cos);
+      dummy.rotation.set(0, angle, 0); dummy.scale.set(w, h, d); dummy.updateMatrix(); m.setMatrixAt(i * per.length + j, dummy.matrix);
+    });
+  });
+  dummy.rotation.set(0, 0, 0);
+  for (const { m } of carParts) m.instanceMatrix.needsUpdate = true;
+}
+function hideNearSide() {                             // called every frame, very cheap
+  const dx = camera.position.x - controls.target.x, dz = camera.position.z - controls.target.z, len = Math.hypot(dx, dz) || 1;
+  for (const g of sides) g.visible = (g.userData.dir[0] * dx + g.userData.dir[1] * dz) / len < 0.6;
+}
+
+// Day and night follow the clock of the person looking (dawn 5:30-7, dusk 17:30-19).
+const DAY = new THREE.Color(0xa9cbe8), NIGHT = new THREE.Color(0x141b2e);
+function setDaylight() {
+  const now = new Date(), hour = now.getHours() + now.getMinutes() / 60;
+  const day = THREE.MathUtils.clamp(Math.min(hour - 5.5, 19 - hour) / 1.5, 0, 1);
+  scene.background.copy(NIGHT).lerp(DAY, day); scene.fog.color.copy(scene.background);
+  hemi.intensity = 0.6 + 0.3 * day;
+  sun.intensity = 0.55 + 1.05 * day; sun.color.set(0x9fb6ff).lerp(tint.set(0xfff2dd), day);
+  const night = 1 - day;
+  nightGlass.emissiveIntensity = 0.9 * night; lampGlass.emissiveIntensity = 1.4 * night;
+  headlight.emissiveIntensity = 1.2 * night; pool.opacity = 0.22 * night;
+}
+setDaylight(); setInterval(setDaylight, 60000);
 
 // Desks: 3 rows x 4 = 12 (one fixed desk per company agent)
 const DESK_XS = [-12, -9, -6, -3];
@@ -909,11 +1027,12 @@ renderer.setAnimationLoop(() => {
     applyView();
   }
   controls.update();
+  driveCars(t); hideNearSide();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
   declutter();
 });
-window.__agentOffice = { agents, startDemo, stopDemo, camera, controls }; // handy for debugging in DevTools
+window.__agentOffice = { agents, startDemo, stopDemo, camera, controls, renderer }; // handy for debugging in DevTools
 </script>
 </body>
 </html>

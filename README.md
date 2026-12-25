@@ -52,7 +52,7 @@ When a task starts or ends, Ops updates the agent's `status`, `task` and `produc
 ## Files
 - `index.html` start page
 - `side/index.html` 2.5D office (one file; `side/vendor/` has OrbitControls and CSS2DRenderer from Three.js r187)
-- `godot/` the 3D office, Godot 4 web export (about 60 MB: index.html, .js, .wasm, .pck). Every agent has a name label (busy ones with task and product); on a phone the list starts folded. Built from the agentsoffice repo, branch agent/company-3d, with `godot-office/tools/export_web.sh`. Reads `../data/office.json`. Demo button uses generic fake names.
+- `godot/` the 3D office, Godot 4 web export (about 60 MB: index.html, .js, .wasm, .pck). Every agent has a name label (busy ones with task and product); on a phone the list is a bottom card that opens upwards. Add `?time=07:57` to preview a time of day. Built from the agentsoffice repo, branch agent/company-3d, with `godot-office/tools/export_web.sh`. Reads `../data/office.json`. Demo button uses generic fake names.
 - `old/index.html` old page and styles
 - `old/js/app.js` data loading, list, info card, view switch, demo mode
 - `old/js/layout.js` shared positions and walking

@@ -5,11 +5,11 @@ A small live office for DHS Interactive. The CEO sees the 12 agents as little ch
 ## Pages
 - `/` start page with 2 big buttons: **2.5D office** (`side/`) and **3D office** (`godot/`, the Godot web build). A small link "old simple version" opens the M1 pages in `old/`.
 - `side/` the 2.5D side view (Three.js, orbit with mouse or touch, pinch to zoom). Company mode: reads `../data/office.json` every 20 seconds. 12 desks: the 12 company agents have a fixed one, extra copies ("Developer 2") take a free one. Add `?demo=1` (or press the demo button at the bottom of the list) for fake changing data.
-  - A yellow bar shows who is waiting for you. Tap it to zoom to that agent.
   - The list shows "Working now" (waiting first) with the time working, a folded "Idle" group and the last 5 finished tasks.
-  - Only working and waiting agents have a name tag. Tags move so they never cover each other.
+  - Every agent in the office has a name tag (idle ones are fainter, name only). Tags move so they never cover each other; a thin line points to the agent. Who is waiting for you is first in the list, with a yellow dot.
+  - Outside the office there is a lawn, a road with cars, trees, street lamps and neighbour buildings. Day and night follow the clock of the viewer's device. Things between the camera and the office are hidden.
   - Each product code has its own colour, also on the desk of a working agent.
-  - On a phone the office is seen from the side so it looks bigger; the list is at the bottom and can be folded. "Full view" goes back after a zoom or a drag.
+  - The camera looks from the same angle on every screen (36° high, 22° off the main axis). On a phone the list is at the bottom and can be folded. "Full view" goes back to that angle after a zoom or a drag.
 - `old/` the first simple 2D/3D version (M1). Same data file.
 
 ## How to open (old version notes below also apply)

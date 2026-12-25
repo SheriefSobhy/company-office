@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:46:30Z",
+ "updated": "2026-12-25T19:48:32Z",
  "agents": [
   {
    "id": "ops",
@@ -9,6 +9,15 @@
    "task": "Planning",
    "product": "Company",
    "since": 1798227989
+  },
+  {
+   "id": "ops-2-fd52",
+   "name": "Ops Manager 2",
+   "role": "Runs the company day",
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798228112
   },
   {
    "id": "dev",
@@ -89,14 +98,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "recent": [
@@ -134,6 +135,14 @@
    "product": "Company",
    "ts": 1798227989,
    "since": 1798227989
+  },
+  "dfe0c1b1:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798228112,
+   "since": 1798228112
   }
  }
 }

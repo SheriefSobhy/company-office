@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:47:30Z",
+ "updated": "2026-12-26T07:48:49Z",
  "agents": [
   {
    "id": "ops",
@@ -13,18 +13,18 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Building",
+   "product": "Game 2",
+   "since": 1798271266
   },
   {
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Game 2",
-   "since": 1798271188
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "qa",
@@ -101,6 +101,11 @@
  ],
  "recent": [
   {
+   "name": "Designer",
+   "product": "Game 2",
+   "ts": 1798271329
+  },
+  {
    "name": "QA",
    "product": "Game 2",
    "ts": 1798231052
@@ -119,21 +124,16 @@
    "name": "QA",
    "product": "Office",
    "ts": 1798209807
-  },
-  {
-   "name": "Developer",
-   "product": "Company",
-   "ts": 1798208830
   }
  ],
  "runs": {
-  "dfe0c1b1:a-a18ea8e4a23ef6314": {
-   "role": "designer",
+  "dfe0c1b1:a-a2e26e4d7b84be348": {
+   "role": "dev",
    "status": "working",
-   "word": "designing",
+   "word": "building",
    "product": "Game 2",
-   "ts": 1798271188,
-   "since": 1798271188
+   "ts": 1798271266,
+   "since": 1798271266
   }
  }
 }

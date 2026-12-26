@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-26T20:45:35Z",
+ "updated": "2026-12-26T20:46:52Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798317917
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -72,9 +71,10 @@
    "id": "techartist",
    "name": "Technical Artist",
    "role": "Art in the engine",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Designing",
+   "product": "Company",
+   "since": 1798317943
   },
   {
    "id": "animfeel",
@@ -145,13 +145,13 @@
    "ts": 1798317710,
    "since": 1798317710
   },
-  "24380cbe:h-ops": {
-   "role": "ops",
+  "24380cbe:a-aa656e149930aa1c9": {
+   "role": "techartist",
    "status": "working",
-   "word": "planning",
+   "word": "designing",
    "product": "Company",
-   "ts": 1798317917,
-   "since": 1798317917
+   "ts": 1798317943,
+   "since": 1798317943
   }
  }
 }

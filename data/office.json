@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:43:00Z",
+ "updated": "2026-12-26T20:44:17Z",
  "agents": [
   {
    "id": "ops",
@@ -71,10 +71,9 @@
    "id": "techartist",
    "name": "Technical Artist",
    "role": "Art in the engine",
-   "status": "working",
-   "task": "Designing",
-   "product": "Office",
-   "since": 1798315019
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "animfeel",
@@ -103,6 +102,11 @@
  ],
  "recent": [
   {
+   "name": "Technical Artist",
+   "product": "Office",
+   "ts": 1798317857
+  },
+  {
    "name": "Developer",
    "product": "Game 4",
    "ts": 1798317700
@@ -121,22 +125,9 @@
    "name": "QA",
    "product": "Company",
    "ts": 1798303458
-  },
-  {
-   "name": "Developer",
-   "product": "Company",
-   "ts": 1798302866
   }
  ],
  "runs": {
-  "24380cbe:a-aa656e149930aa1c9": {
-   "role": "techartist",
-   "status": "working",
-   "word": "designing",
-   "product": "Office",
-   "ts": 1798315019,
-   "since": 1798315019
-  },
   "dfe0c1b1:m-designer": {
    "role": "designer",
    "status": "waiting",

@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-26T19:24:24Z",
+ "updated": "2026-12-26T19:25:43Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798313063
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -22,9 +21,10 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Designing",
+   "product": "Company",
+   "since": 1798313071
   },
   {
    "id": "qa",
@@ -127,13 +127,13 @@
   }
  ],
  "runs": {
-  "dfe0c1b1:h-ops": {
-   "role": "ops",
+  "dfe0c1b1:a-a07fe3f1c36b22b93": {
+   "role": "designer",
    "status": "working",
-   "word": "planning",
+   "word": "designing",
    "product": "Company",
-   "ts": 1798313063,
-   "since": 1798313063
+   "ts": 1798313071,
+   "since": 1798313071
   }
  }
 }

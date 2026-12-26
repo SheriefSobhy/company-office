@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-26T20:04:09Z",
+ "updated": "2026-12-26T20:05:28Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798315449
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -23,10 +22,10 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "waiting",
-   "task": "Waiting for CEO",
-   "product": "Game 2",
-   "since": 1798315145
+   "status": "working",
+   "task": "Designing",
+   "product": "Company",
+   "since": 1798315462
   },
   {
    "id": "qa",
@@ -146,21 +145,13 @@
    "ts": 1798315019,
    "since": 1798315019
   },
-  "dfe0c1b1:m-designer": {
+  "dfe0c1b1:a-a07fe3f1c36b22b93": {
    "role": "designer",
-   "status": "waiting",
-   "word": "waiting for ceo",
-   "product": "Game 2",
-   "ts": 1798315145,
-   "since": 1798315145
-  },
-  "dfe0c1b1:h-ops": {
-   "role": "ops",
    "status": "working",
-   "word": "planning",
+   "word": "designing",
    "product": "Company",
-   "ts": 1798315449,
-   "since": 1798315449
+   "ts": 1798315462,
+   "since": 1798315462
   }
  }
 }

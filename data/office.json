@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:51:34Z",
+ "updated": "2026-12-26T20:53:54Z",
  "agents": [
   {
    "id": "ops",
@@ -21,10 +21,9 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Company",
-   "since": 1798318228
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "qa",
@@ -103,6 +102,11 @@
  ],
  "recent": [
   {
+   "name": "Designer",
+   "product": "Company",
+   "ts": 1798318434
+  },
+  {
    "name": "Technical Artist",
    "product": "Office",
    "ts": 1798317857
@@ -121,11 +125,6 @@
    "name": "Designer",
    "product": "Company",
    "ts": 1798315199
-  },
-  {
-   "name": "QA",
-   "product": "Company",
-   "ts": 1798303458
   }
  ],
  "runs": {
@@ -144,14 +143,6 @@
    "product": "Company",
    "ts": 1798317943,
    "since": 1798317943
-  },
-  "dfe0c1b1:a-a07fe3f1c36b22b93": {
-   "role": "designer",
-   "status": "working",
-   "word": "designing",
-   "product": "Company",
-   "ts": 1798318228,
-   "since": 1798318228
   }
  }
 }

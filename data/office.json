@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:58:41Z",
+ "updated": "2026-12-26T19:59:59Z",
  "agents": [
   {
    "id": "ops",
@@ -22,10 +22,10 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Company",
-   "since": 1798313071
+   "status": "waiting",
+   "task": "Waiting for CEO",
+   "product": "Game 2",
+   "since": 1798315145
   },
   {
    "id": "qa",
@@ -103,6 +103,11 @@
  ],
  "recent": [
   {
+   "name": "Designer",
+   "product": "Company",
+   "ts": 1798315199
+  },
+  {
    "name": "QA",
    "product": "Company",
    "ts": 1798303458
@@ -121,22 +126,9 @@
    "name": "Developer",
    "product": "Company",
    "ts": 1798299946
-  },
-  {
-   "name": "QA",
-   "product": "Game 4",
-   "ts": 1798298655
   }
  ],
  "runs": {
-  "dfe0c1b1:a-a07fe3f1c36b22b93": {
-   "role": "designer",
-   "status": "working",
-   "word": "designing",
-   "product": "Company",
-   "ts": 1798313071,
-   "since": 1798313071
-  },
   "c51a672c:a-a818fdc3907313b40": {
    "role": "dev",
    "status": "working",
@@ -152,6 +144,14 @@
    "product": "Office",
    "ts": 1798315019,
    "since": 1798315019
+  },
+  "dfe0c1b1:m-designer": {
+   "role": "designer",
+   "status": "waiting",
+   "word": "waiting for ceo",
+   "product": "Game 2",
+   "ts": 1798315145,
+   "since": 1798315145
   }
  }
 }

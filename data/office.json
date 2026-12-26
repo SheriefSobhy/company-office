@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:56:05Z",
+ "updated": "2026-12-26T19:57:23Z",
  "agents": [
   {
    "id": "ops",
@@ -72,9 +72,10 @@
    "id": "techartist",
    "name": "Technical Artist",
    "role": "Art in the engine",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Designing",
+   "product": "Office",
+   "since": 1798315019
   },
   {
    "id": "animfeel",
@@ -152,6 +153,14 @@
    "product": "Company",
    "ts": 1798314965,
    "since": 1798314965
+  },
+  "24380cbe:a-aa656e149930aa1c9": {
+   "role": "techartist",
+   "status": "working",
+   "word": "designing",
+   "product": "Office",
+   "ts": 1798315019,
+   "since": 1798315019
   }
  }
 }

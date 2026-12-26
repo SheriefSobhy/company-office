@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:11:02Z",
+ "updated": "2026-12-26T20:41:40Z",
  "agents": [
   {
    "id": "ops",
@@ -13,10 +13,9 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 4",
-   "since": 1798313946
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "designer",
@@ -103,6 +102,11 @@
  ],
  "recent": [
   {
+   "name": "Developer",
+   "product": "Game 4",
+   "ts": 1798317700
+  },
+  {
    "name": "Designer",
    "product": "Company",
    "ts": 1798315786
@@ -121,22 +125,9 @@
    "name": "Developer",
    "product": "Company",
    "ts": 1798302866
-  },
-  {
-   "name": "QA",
-   "product": "Company",
-   "ts": 1798300881
   }
  ],
  "runs": {
-  "c51a672c:a-a818fdc3907313b40": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Game 4",
-   "ts": 1798313946,
-   "since": 1798313946
-  },
   "24380cbe:a-aa656e149930aa1c9": {
    "role": "techartist",
    "status": "working",

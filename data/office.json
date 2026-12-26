@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:56:50Z",
+ "updated": "2026-12-26T21:00:41Z",
  "agents": [
   {
    "id": "ops",
@@ -29,10 +29,9 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "working",
-   "task": "Testing",
-   "product": "Game 4",
-   "since": 1798317710
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "gamedesigner",
@@ -102,6 +101,11 @@
  ],
  "recent": [
   {
+   "name": "QA",
+   "product": "Game 4",
+   "ts": 1798318841
+  },
+  {
    "name": "Designer",
    "product": "Company",
    "ts": 1798318434
@@ -120,22 +124,9 @@
    "name": "Designer",
    "product": "Company",
    "ts": 1798315786
-  },
-  {
-   "name": "Designer",
-   "product": "Company",
-   "ts": 1798315199
   }
  ],
  "runs": {
-  "c51a672c:a-a62e9af1fb981531a": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Game 4",
-   "ts": 1798317710,
-   "since": 1798317710
-  },
   "24380cbe:a-aa656e149930aa1c9": {
    "role": "techartist",
    "status": "working",

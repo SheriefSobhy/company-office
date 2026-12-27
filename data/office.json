@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:49:14Z",
+ "updated": "2026-12-27T06:52:55Z",
  "agents": [
   {
    "id": "ops",
@@ -69,10 +69,9 @@
    "id": "techartist",
    "name": "Technical Artist",
    "role": "Art in the engine",
-   "status": "working",
-   "task": "Designing",
-   "product": "Company",
-   "since": 1798354081
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "animfeel",
@@ -101,6 +100,11 @@
  ],
  "recent": [
   {
+   "name": "Technical Artist",
+   "product": "Company",
+   "ts": 1798354375
+  },
+  {
    "name": "QA",
    "product": "Company",
    "ts": 1798354073
@@ -119,21 +123,7 @@
    "name": "QA",
    "product": "Office",
    "ts": 1798322593
-  },
-  {
-   "name": "Technical Artist",
-   "product": "Company",
-   "ts": 1798321699
   }
  ],
- "runs": {
-  "24380cbe:a-aa656e149930aa1c9": {
-   "role": "techartist",
-   "status": "working",
-   "word": "designing",
-   "product": "Company",
-   "ts": 1798354081,
-   "since": 1798354081
-  }
- }
+ "runs": {}
 }

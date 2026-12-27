@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:01:11Z",
+ "updated": "2026-12-27T16:02:32Z",
  "agents": [
   {
    "id": "ops",
@@ -29,9 +29,10 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Testing",
+   "product": "Company",
+   "since": 1798387277
   },
   {
    "id": "gamedesigner",
@@ -125,5 +126,14 @@
    "ts": 1798376861
   }
  ],
- "runs": {}
+ "runs": {
+  "dfe0c1b1:a-a07dd90d503b14d2d": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Company",
+   "ts": 1798387277,
+   "since": 1798387277
+  }
+ }
 }

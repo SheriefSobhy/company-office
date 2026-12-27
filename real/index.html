@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>DHS Interactive Office</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="stage">
+  <img id="poster" alt="">
+  <canvas id="c"></canvas>
+  <svg id="leads"></svg>
+  <div id="tags"></div>
+  <div id="hint" hidden>‹ slide to look around ›</div>
+  <a id="home" href="../">&larr; Back to start</a>
+  <button id="whole" type="button">Whole office</button>
+  <pre id="fps" hidden></pre>
+  <p id="note" hidden></p>
+  <div id="card">
+    <div id="cardTop">
+      <div class="ttl">
+        <h1>DHS Interactive Office</h1>
+        <p><i id="connDot"></i><span id="conn">Company mode, loading…</span></p>
+        <p id="sum"></p>
+      </div>
+      <button id="toggle" type="button" aria-label="Show or hide the list">▲</button>
+    </div>
+    <div class="body">
+      <div id="empty">No data yet.</div>
+      <div id="busyHead" class="head" hidden></div>
+      <div id="busy"></div>
+      <details id="idleBox" hidden><summary></summary><div id="idle"></div></details>
+      <div id="recent"></div>
+      <button id="demo" type="button">Start demo mode</button>
+      <a class="credits" href="CREDITS.txt">Credits and licences</a>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

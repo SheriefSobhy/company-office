@@ -3,7 +3,8 @@
 A small live office for DHS Interactive. The CEO sees the 12 agents as little characters in an office, in 2D or 3D, on a laptop or a phone. Static site, no build step, no server code.
 
 ## Pages
-- `/` start page with 2 big buttons: **2.5D office** (`side/`) and **3D office** (`godot/`, the Godot web build). A small link "old simple version" opens the M1 pages in `old/`.
+- `/` start page with 3 big buttons: **Realistic office** (`real/`, first choice), **2.5D office** (`side/`) and **3D office** (`godot/`, the Godot web build). A small link "old simple version" opens the M1 pages in `old/`.
+- `real/` the realistic office: rendered pictures of the room with live 3D people (Three.js). Slide to look around, pinch or wheel to zoom, "Whole office" shows everything. Loads about 7 to 14 MB. Company mode: reads `../data/office.json` every 20 seconds. Demo mode only from the button at the bottom of the list (or `?demo=1`). `?fps=1` shows speed numbers (off by default).
 - `side/` the 2.5D side view (Three.js, orbit with mouse or touch, pinch to zoom). Company mode: reads `../data/office.json` every 20 seconds. 12 desks: the 12 company agents have a fixed one, extra copies ("Developer 2") take a free one. Add `?demo=1` (or press the demo button at the bottom of the list) for fake changing data.
   - The list shows "Working now" (waiting first) with the time working, a folded "Idle" group and the last 5 finished tasks.
   - Every agent in the office has a name tag (idle ones are fainter, name only). Tags move so they never cover each other; a thin line points to the agent. Who is waiting for you is first in the list, with a yellow dot.
@@ -51,6 +52,7 @@ When a task starts or ends, Ops updates the agent's `status`, `task` and `produc
 
 ## Files
 - `index.html` start page
+- `real/` realistic office (built static files: code, `data/`, `vendor/`, licences in `CREDITS.txt`)
 - `side/index.html` 2.5D office (one file; `side/vendor/` has OrbitControls and CSS2DRenderer from Three.js r187)
 - `godot/` the 3D office, Godot 4 web export (about 60 MB: index.html, .js, .wasm, .pck). Every agent has a name label (busy ones with task and product); on a phone the list is a bottom card that opens upwards. Add `?time=07:57` to preview a time of day. Built from the agentsoffice repo, branch agent/company-3d, with `godot-office/tools/export_web.sh`. Reads `../data/office.json`. Demo button uses generic fake names.
 - `old/index.html` old page and styles

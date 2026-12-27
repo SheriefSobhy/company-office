@@ -1,0 +1,22 @@
+# Credits
+
+## Microsoft Rocketbox (MIT licence, full text in ROCKETBOX-LICENSE.txt next to this file)
+https://github.com/microsoft/Microsoft-Rocketbox - Copyright (c) 2020 Microsoft
+- Avatars: Business_Male_04, Business_Female_01, Male_Adult_03, 04, 06, 07, 08, 09, 12, 13, 16, 17,
+  Female_Adult_05, 06, 07, 08, 09, 11, 14 (textures made smaller)
+- Motions (male and female sets): idle_breathe_01, idle_neutral_02, drink_idle, gestic_talk_neutral_01,
+  gestic_talk_relaxed_01, sit_chair_breathe_01, sit_chair_idle_relaxed_01, sit_table_idle_neutral_01,
+  walk_neutral_01, sit down / stand up from a chair (front, left, right)
+
+## Poly Haven (CC0) - https://polyhaven.com
+- Sky / city HDRIs: canary_wharf (day), neuer_zollhof (night)
+- Textures: oak_veneer_01, wood_floor, concrete_wall_008, white_plaster_02, brown_leather
+- Models: book_encyclopedia_set_01, cardboard_box_01, ceramic_vase_01, ceramic_vase_03,
+  coffee_table_round_01, croissant, desk_lamp_arm_01, food_apple_01, modern_ceiling_lamp_01,
+  modern_coffee_table_01, modern_wooden_cabinet, modified_thermos, pachira_aquatica_01, potted_plant_01,
+  potted_plant_02, potted_plant_04, stationery_supplies, tea_set_01, wall_clock, wooden_bowl_01,
+  wooden_display_shelves_01
+
+## Three.js 0.188.0 (MIT licence, see vendor/three-LICENSE.txt)
+
+Everything else (desks, chairs, sofas, computers, coffee bar, windows, screens, papers) was made by DHS Interactive.

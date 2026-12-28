@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:51:54Z",
+ "updated": "2026-12-28T18:45:16Z",
  "agents": [
   {
    "id": "ops",
@@ -8,7 +8,7 @@
    "status": "working",
    "task": "Planning",
    "product": "Company",
-   "since": 1798480207
+   "since": 1798480313
   },
   {
    "id": "ops-2-fd52",
@@ -17,7 +17,7 @@
    "status": "working",
    "task": "Planning",
    "product": "Company",
-   "since": 1798480313
+   "since": 1798483515
   },
   {
    "id": "dev",
@@ -130,22 +130,6 @@
   }
  ],
  "runs": {
-  "c51a672c:a-a865bfcda00e4a503": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Game 4",
-   "ts": 1798477744,
-   "since": 1798477744
-  },
-  "c51a672c:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798480207,
-   "since": 1798480207
-  },
   "dfe0c1b1:a-a07dd90d503b14d2d": {
    "role": "qa",
    "status": "working",
@@ -161,6 +145,22 @@
    "product": "Company",
    "ts": 1798480313,
    "since": 1798480313
+  },
+  "c51a672c:a-a865bfcda00e4a503": {
+   "role": "dev",
+   "status": "working",
+   "word": "building",
+   "product": "Game 4",
+   "ts": 1798477744,
+   "since": 1798477744
+  },
+  "c51a672c:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798483515,
+   "since": 1798483515
   }
  }
 }

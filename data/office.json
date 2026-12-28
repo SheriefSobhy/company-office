@@ -1,13 +1,14 @@
 {
- "updated": "2026-12-28T17:41:56Z",
+ "updated": "2026-12-28T17:50:08Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798480207
   },
   {
    "id": "dev",
@@ -128,6 +129,14 @@
   }
  ],
  "runs": {
+  "dfe0c1b1:a-a07dd90d503b14d2d": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Company",
+   "ts": 1798479646,
+   "since": 1798479646
+  },
   "c51a672c:a-a865bfcda00e4a503": {
    "role": "dev",
    "status": "working",
@@ -136,13 +145,13 @@
    "ts": 1798477744,
    "since": 1798477744
   },
-  "dfe0c1b1:a-a07dd90d503b14d2d": {
-   "role": "qa",
+  "c51a672c:h-ops": {
+   "role": "ops",
    "status": "working",
-   "word": "testing",
+   "word": "planning",
    "product": "Company",
-   "ts": 1798479646,
-   "since": 1798479646
+   "ts": 1798480207,
+   "since": 1798480207
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:50:08Z",
+ "updated": "2026-12-28T17:51:54Z",
  "agents": [
   {
    "id": "ops",
@@ -9,6 +9,15 @@
    "task": "Planning",
    "product": "Company",
    "since": 1798480207
+  },
+  {
+   "id": "ops-2-fd52",
+   "name": "Ops Manager 2",
+   "role": "Runs the company day",
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798480313
   },
   {
    "id": "dev",
@@ -91,14 +100,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "recent": [
@@ -129,14 +130,6 @@
   }
  ],
  "runs": {
-  "dfe0c1b1:a-a07dd90d503b14d2d": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Company",
-   "ts": 1798479646,
-   "since": 1798479646
-  },
   "c51a672c:a-a865bfcda00e4a503": {
    "role": "dev",
    "status": "working",
@@ -152,6 +145,22 @@
    "product": "Company",
    "ts": 1798480207,
    "since": 1798480207
+  },
+  "dfe0c1b1:a-a07dd90d503b14d2d": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Company",
+   "ts": 1798479646,
+   "since": 1798479646
+  },
+  "dfe0c1b1:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798480313,
+   "since": 1798480313
   }
  }
 }

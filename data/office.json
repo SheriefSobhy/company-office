@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:01:27Z",
+ "updated": "2026-12-28T13:00:21Z",
  "agents": [
   {
    "id": "ops",
@@ -8,7 +8,7 @@
    "status": "working",
    "task": "Planning",
    "product": "Company",
-   "since": 1798455685
+   "since": 1798462820
   },
   {
    "id": "dev",
@@ -132,8 +132,8 @@
    "status": "working",
    "word": "planning",
    "product": "Company",
-   "ts": 1798455685,
-   "since": 1798455685
+   "ts": 1798462820,
+   "since": 1798462820
   }
  }
 }

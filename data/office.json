@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:16:50Z",
+ "updated": "2026-12-29T23:18:09Z",
  "agents": [
   {
    "id": "ops",
@@ -8,7 +8,7 @@
    "status": "working",
    "task": "Planning",
    "product": "Company",
-   "since": 1798586182
+   "since": 1798586281
   },
   {
    "id": "dev",
@@ -18,6 +18,15 @@
    "task": "Building",
    "product": "Company",
    "since": 1798585679
+  },
+  {
+   "id": "dev-2-fd52",
+   "name": "Developer 2",
+   "role": "Builds the apps",
+   "status": "working",
+   "task": "Building",
+   "product": "Game 4",
+   "since": 1798586219
   },
   {
    "id": "designer",
@@ -90,14 +99,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "recent": [
@@ -136,13 +137,21 @@
    "ts": 1798585679,
    "since": 1798585679
   },
+  "2a207965:a-a7311c83b202c6031": {
+   "role": "dev",
+   "status": "working",
+   "word": "building",
+   "product": "Game 4",
+   "ts": 1798586219,
+   "since": 1798586219
+  },
   "2a207965:h-ops": {
    "role": "ops",
    "status": "working",
    "word": "planning",
    "product": "Company",
-   "ts": 1798586182,
-   "since": 1798586182
+   "ts": 1798586281,
+   "since": 1798586281
   }
  }
 }

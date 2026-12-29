@@ -1,13 +1,14 @@
 {
- "updated": "2026-12-29T22:17:40Z",
+ "updated": "2026-12-29T22:19:02Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798582661
   },
   {
    "id": "dev",
@@ -29,9 +30,10 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Testing",
+   "product": "Game 2",
+   "since": 1798582665
   },
   {
    "id": "gamedesigner",
@@ -125,5 +127,22 @@
    "ts": 1798573895
   }
  ],
- "runs": {}
+ "runs": {
+  "1484f8f3:h-ops": {
+   "role": "ops",
+   "status": "working",
+   "word": "planning",
+   "product": "Company",
+   "ts": 1798582661,
+   "since": 1798582661
+  },
+  "1484f8f3:a-af13c3a1bd407fb57": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Game 2",
+   "ts": 1798582665,
+   "since": 1798582665
+  }
+ }
 }

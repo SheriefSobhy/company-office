@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:39:47Z",
+ "updated": "2026-12-29T23:41:05Z",
  "agents": [
   {
    "id": "ops",
@@ -13,9 +13,10 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Building",
+   "product": "Game 4",
+   "since": 1798587605
   },
   {
    "id": "designer",
@@ -28,15 +29,6 @@
   {
    "id": "qa",
    "name": "QA",
-   "role": "Tests before merge",
-   "status": "working",
-   "task": "Testing",
-   "product": "Game 4",
-   "since": 1798587308
-  },
-  {
-   "id": "qa-2-fd52",
-   "name": "QA 2",
    "role": "Tests before merge",
    "status": "working",
    "task": "Testing",
@@ -98,9 +90,22 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "recent": [
+  {
+   "name": "QA",
+   "product": "Game 4",
+   "ts": 1798587665
+  },
   {
    "name": "Developer",
    "product": "Company",
@@ -120,22 +125,9 @@
    "name": "Developer",
    "product": "Company",
    "ts": 1798586502
-  },
-  {
-   "name": "QA",
-   "product": "Company",
-   "ts": 1798585236
   }
  ],
  "runs": {
-  "2a207965:a-a30011ffe23620df6": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Game 4",
-   "ts": 1798587308,
-   "since": 1798587308
-  },
   "1484f8f3:a-ab66a35b8c9ce9e64": {
    "role": "qa",
    "status": "working",
@@ -143,6 +135,14 @@
    "product": "Company",
    "ts": 1798587514,
    "since": 1798587514
+  },
+  "2a207965:a-a16738c70f315f299": {
+   "role": "dev",
+   "status": "working",
+   "word": "building",
+   "product": "Game 4",
+   "ts": 1798587605,
+   "since": 1798587605
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:47:08Z",
+ "updated": "2026-12-29T18:25:38Z",
  "agents": [
   {
    "id": "ops",
@@ -13,10 +13,9 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 2",
-   "since": 1798566389
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "designer",
@@ -101,6 +100,11 @@
  ],
  "recent": [
   {
+   "name": "Developer",
+   "product": "Game 2",
+   "ts": 1798568738
+  },
+  {
    "name": "Game Designer",
    "product": "Game 2",
    "ts": 1798566428
@@ -119,21 +123,7 @@
    "name": "Developer",
    "product": "Company",
    "ts": 1798546485
-  },
-  {
-   "name": "Designer",
-   "product": "Game 2",
-   "ts": 1798545311
   }
  ],
- "runs": {
-  "1484f8f3:a-a9257d702b307eaba": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Game 2",
-   "ts": 1798566389,
-   "since": 1798566389
-  }
- }
+ "runs": {}
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:47:44Z",
+ "updated": "2026-12-29T19:51:35Z",
  "agents": [
   {
    "id": "ops",
@@ -12,15 +12,6 @@
   {
    "id": "dev",
    "name": "Developer",
-   "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 2",
-   "since": 1798572678
-  },
-  {
-   "id": "dev-2-fd52",
-   "name": "Developer 2",
    "role": "Builds the apps",
    "status": "working",
    "task": "Building",
@@ -98,9 +89,22 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "recent": [
+  {
+   "name": "Developer",
+   "product": "Game 2",
+   "ts": 1798573895
+  },
   {
    "name": "Game Designer",
    "product": "Game 2",
@@ -120,22 +124,9 @@
    "name": "QA",
    "product": "Game 2",
    "ts": 1798569025
-  },
-  {
-   "name": "Developer",
-   "product": "Company",
-   "ts": 1798569025
   }
  ],
  "runs": {
-  "1484f8f3:a-a2e92ad6ce210b547": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
-   "product": "Game 2",
-   "ts": 1798572678,
-   "since": 1798572678
-  },
   "2a207965:a-a6dbf293a28e26709": {
    "role": "dev",
    "status": "working",

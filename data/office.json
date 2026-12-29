@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:52:04Z",
+ "updated": "2026-12-29T11:53:51Z",
  "agents": [
   {
    "id": "ops",
@@ -8,7 +8,7 @@
    "status": "working",
    "task": "Planning",
    "product": "Company",
-   "since": 1798545104
+   "since": 1798545189
   },
   {
    "id": "dev",
@@ -22,9 +22,10 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Designing",
+   "product": "Game 2",
+   "since": 1798545231
   },
   {
    "id": "qa",
@@ -132,8 +133,16 @@
    "status": "working",
    "word": "planning",
    "product": "Company",
-   "ts": 1798545104,
-   "since": 1798545104
+   "ts": 1798545189,
+   "since": 1798545189
+  },
+  "81e28416:a-a7da929c81f949afa": {
+   "role": "designer",
+   "status": "working",
+   "word": "designing",
+   "product": "Game 2",
+   "ts": 1798545231,
+   "since": 1798545231
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:45:51Z",
+ "updated": "2026-12-29T17:47:08Z",
  "agents": [
   {
    "id": "ops",
@@ -13,18 +13,18 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Building",
+   "product": "Game 2",
+   "since": 1798566389
   },
   {
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Game 2",
-   "since": 1798566332
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "qa",
@@ -38,10 +38,9 @@
    "id": "gamedesigner",
    "name": "Game Designer",
    "role": "Game plans",
-   "status": "working",
-   "task": "Planning",
-   "product": "Game 2",
-   "since": 1798566332
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "planner",
@@ -102,6 +101,16 @@
  ],
  "recent": [
   {
+   "name": "Game Designer",
+   "product": "Game 2",
+   "ts": 1798566428
+  },
+  {
+   "name": "Designer",
+   "product": "Game 2",
+   "ts": 1798566428
+  },
+  {
    "name": "QA",
    "product": "Company",
    "ts": 1798547303
@@ -115,34 +124,16 @@
    "name": "Designer",
    "product": "Game 2",
    "ts": 1798545311
-  },
-  {
-   "name": "Game Designer",
-   "product": "Company",
-   "ts": 1798545124
-  },
-  {
-   "name": "QA",
-   "product": "Game 2",
-   "ts": 1798544372
   }
  ],
  "runs": {
-  "1484f8f3:a-a33ed36b44365a82d": {
-   "role": "gamedesigner",
+  "1484f8f3:a-a9257d702b307eaba": {
+   "role": "dev",
    "status": "working",
-   "word": "planning",
+   "word": "building",
    "product": "Game 2",
-   "ts": 1798566332,
-   "since": 1798566332
-  },
-  "1484f8f3:a-ad88fb8c247a4bcdc": {
-   "role": "designer",
-   "status": "working",
-   "word": "designing",
-   "product": "Game 2",
-   "ts": 1798566332,
-   "since": 1798566332
+   "ts": 1798566389,
+   "since": 1798566389
   }
  }
 }

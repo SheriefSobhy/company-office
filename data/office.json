@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-29T11:49:23Z",
+ "updated": "2026-12-29T11:50:44Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798544962
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -38,9 +37,10 @@
    "id": "gamedesigner",
    "name": "Game Designer",
    "role": "Game plans",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Planning",
+   "product": "Company",
+   "since": 1798544985
   },
   {
    "id": "planner",
@@ -127,13 +127,13 @@
   }
  ],
  "runs": {
-  "81e28416:h-ops": {
-   "role": "ops",
+  "81e28416:a-a0b2c34ea7333cfbc": {
+   "role": "gamedesigner",
    "status": "working",
    "word": "planning",
    "product": "Company",
-   "ts": 1798544962,
-   "since": 1798544962
+   "ts": 1798544985,
+   "since": 1798544985
   }
  }
 }

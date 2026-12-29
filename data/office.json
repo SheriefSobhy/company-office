@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:22:03Z",
+ "updated": "2026-12-29T19:23:21Z",
  "agents": [
   {
    "id": "ops",
@@ -38,9 +38,10 @@
    "id": "gamedesigner",
    "name": "Game Designer",
    "role": "Game plans",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Planning",
+   "product": "Game 2",
+   "since": 1798572152
   },
   {
    "id": "planner",
@@ -134,6 +135,14 @@
    "product": "Company",
    "ts": 1798572123,
    "since": 1798572123
+  },
+  "1484f8f3:a-a6aa31d861d746c61": {
+   "role": "gamedesigner",
+   "status": "working",
+   "word": "planning",
+   "product": "Game 2",
+   "ts": 1798572152,
+   "since": 1798572152
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:24:54Z",
+ "updated": "2026-12-30T19:43:26Z",
  "agents": [
   {
    "id": "ops",
@@ -29,10 +29,9 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "working",
-   "task": "Testing",
-   "product": "Game 4",
-   "since": 1798658626
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "gamedesigner",
@@ -101,6 +100,11 @@
  ],
  "recent": [
   {
+   "name": "QA",
+   "product": "Game 4",
+   "ts": 1798659806
+  },
+  {
    "name": "Developer",
    "product": "Game 4",
    "ts": 1798658614
@@ -119,21 +123,7 @@
    "name": "Developer",
    "product": "Company",
    "ts": 1798647756
-  },
-  {
-   "name": "QA",
-   "product": "Company",
-   "ts": 1798647601
   }
  ],
- "runs": {
-  "2a207965:a-a8f99ff27da98f0b9": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Game 4",
-   "ts": 1798658626,
-   "since": 1798658626
-  }
- }
+ "runs": {}
 }

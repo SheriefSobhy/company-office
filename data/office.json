@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:45:09Z",
+ "updated": "2026-12-30T10:47:12Z",
  "agents": [
   {
    "id": "ops",
@@ -21,10 +21,9 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Game 4",
-   "since": 1798627301
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "qa",
@@ -101,6 +100,11 @@
  ],
  "recent": [
   {
+   "name": "Designer",
+   "product": "Game 4",
+   "ts": 1798627632
+  },
+  {
    "name": "Developer",
    "product": "Company",
    "ts": 1798621999
@@ -119,21 +123,7 @@
    "name": "QA",
    "product": "Game 4",
    "ts": 1798620881
-  },
-  {
-   "name": "Developer",
-   "product": "Game 4",
-   "ts": 1798620449
   }
  ],
- "runs": {
-  "2a207965:a-a6615e69d552b67e3": {
-   "role": "designer",
-   "status": "working",
-   "word": "designing",
-   "product": "Game 4",
-   "ts": 1798627301,
-   "since": 1798627301
-  }
- }
+ "runs": {}
 }

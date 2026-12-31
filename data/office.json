@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-31T15:55:54Z",
+ "updated": "2026-12-31T15:57:12Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798732553
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -126,14 +125,5 @@
    "ts": 1798728444
   }
  ],
- "runs": {
-  "b28ec232:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798732553,
-   "since": 1798732553
-  }
- }
+ "runs": {}
 }

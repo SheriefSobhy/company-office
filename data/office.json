@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:47:24Z",
+ "updated": "2026-12-31T14:48:41Z",
  "agents": [
   {
    "id": "ops",
@@ -13,10 +13,9 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 2",
-   "since": 1798727055
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "designer",
@@ -30,9 +29,10 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Testing",
+   "product": "Game 2",
+   "since": 1798728456
   },
   {
    "id": "gamedesigner",
@@ -101,6 +101,11 @@
  ],
  "recent": [
   {
+   "name": "Developer",
+   "product": "Game 2",
+   "ts": 1798728521
+  },
+  {
    "name": "QA",
    "product": "Game 2",
    "ts": 1798728444
@@ -119,21 +124,16 @@
    "name": "Developer",
    "product": "Game 2",
    "ts": 1798725313
-  },
-  {
-   "name": "Developer",
-   "product": "Company",
-   "ts": 1798720299
   }
  ],
  "runs": {
-  "b28ec232:a-aba432b5e9536d24f": {
-   "role": "dev",
+  "b28ec232:a-acfff0c6886952663": {
+   "role": "qa",
    "status": "working",
-   "word": "building",
+   "word": "testing",
    "product": "Game 2",
-   "ts": 1798727055,
-   "since": 1798727055
+   "ts": 1798728456,
+   "since": 1798728456
   }
  }
 }

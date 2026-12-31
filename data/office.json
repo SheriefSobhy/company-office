@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:47:34Z",
+ "updated": "2026-12-31T10:48:49Z",
  "agents": [
   {
    "id": "ops",
@@ -37,10 +37,9 @@
    "id": "gamedesigner",
    "name": "Game Designer",
    "role": "Game plans",
-   "status": "working",
-   "task": "Planning",
-   "product": "Game 2",
-   "since": 1798713985
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "planner",
@@ -101,6 +100,11 @@
  ],
  "recent": [
   {
+   "name": "Game Designer",
+   "product": "Game 2",
+   "ts": 1798714129
+  },
+  {
    "name": "Developer",
    "product": "Company",
    "ts": 1798713730
@@ -119,21 +123,7 @@
    "name": "QA",
    "product": "Company",
    "ts": 1798651650
-  },
-  {
-   "name": "Developer",
-   "product": "Company",
-   "ts": 1798651066
   }
  ],
- "runs": {
-  "1484f8f3:a-aa96e8835c45a51fb": {
-   "role": "gamedesigner",
-   "status": "working",
-   "word": "planning",
-   "product": "Game 2",
-   "ts": 1798713985,
-   "since": 1798713985
-  }
- }
+ "runs": {}
 }

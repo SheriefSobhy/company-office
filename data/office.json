@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:50:00Z",
+ "updated": "2026-12-31T14:51:17Z",
  "agents": [
   {
    "id": "ops",
@@ -13,9 +13,10 @@
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Building",
+   "product": "Company",
+   "since": 1798728619
   },
   {
    "id": "designer",
@@ -125,5 +126,14 @@
    "ts": 1798725467
   }
  ],
- "runs": {}
+ "runs": {
+  "b28ec232:a-a98a20b9898b28741": {
+   "role": "dev",
+   "status": "working",
+   "word": "building",
+   "product": "Company",
+   "ts": 1798728619,
+   "since": 1798728619
+  }
+ }
 }

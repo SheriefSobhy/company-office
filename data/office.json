@@ -1,18 +1,9 @@
 {
- "updated": "2027-01-01T11:57:52Z",
+ "updated": "2027-01-01T11:59:13Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
-   "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798804513
-  },
-  {
-   "id": "ops-2-fd52",
-   "name": "Ops Manager 2",
    "role": "Runs the company day",
    "status": "working",
    "task": "Planning",
@@ -100,6 +91,14 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
+  },
+  {
+   "id": "perf",
+   "name": "Performance Engineer",
+   "role": "Speed and memory",
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   }
  ],
  "recent": [
@@ -130,22 +129,6 @@
   }
  ],
  "runs": {
-  "b28ec232:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798804513,
-   "since": 1798804513
-  },
-  "b28ec232:a-a73601050c7da5e68": {
-   "role": "qa",
-   "status": "working",
-   "word": "testing",
-   "product": "Game 2",
-   "ts": 1798804525,
-   "since": 1798804525
-  },
   "ed4c7d71:h-ops": {
    "role": "ops",
    "status": "working",
@@ -161,6 +144,14 @@
    "product": "Game 4",
    "ts": 1798804659,
    "since": 1798804659
+  },
+  "b28ec232:a-a73601050c7da5e68": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Game 2",
+   "ts": 1798804525,
+   "since": 1798804525
   }
  }
 }

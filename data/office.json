@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:03:40Z",
+ "updated": "2027-01-01T12:04:59Z",
  "agents": [
   {
    "id": "ops",
@@ -34,6 +34,15 @@
    "task": "Testing",
    "product": "Game 2",
    "since": 1798804525
+  },
+  {
+   "id": "qa-2-fd52",
+   "name": "QA 2",
+   "role": "Tests before merge",
+   "status": "working",
+   "task": "Testing",
+   "product": "Game 4",
+   "since": 1798805073
   },
   {
    "id": "gamedesigner",
@@ -90,14 +99,6 @@
    "status": "idle",
    "task": "No task",
    "product": "-"
-  },
-  {
-   "id": "perf",
-   "name": "Performance Engineer",
-   "role": "Speed and memory",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
   }
  ],
  "recent": [
@@ -143,6 +144,14 @@
    "product": "Company",
    "ts": 1798805020,
    "since": 1798805020
+  },
+  "ed4c7d71:a-a67d42b8a028b115c": {
+   "role": "qa",
+   "status": "working",
+   "word": "testing",
+   "product": "Game 4",
+   "ts": 1798805073,
+   "since": 1798805073
   }
  }
 }

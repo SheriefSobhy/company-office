@@ -1,14 +1,13 @@
 {
- "updated": "2027-01-01T11:59:13Z",
+ "updated": "2027-01-01T12:00:29Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798804616
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
@@ -22,10 +21,9 @@
    "id": "designer",
    "name": "Designer",
    "role": "UI and look",
-   "status": "working",
-   "task": "Designing",
-   "product": "Game 4",
-   "since": 1798804659
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "qa",
@@ -103,6 +101,11 @@
  ],
  "recent": [
   {
+   "name": "Designer",
+   "product": "Game 4",
+   "ts": 1798804829
+  },
+  {
    "name": "QA",
    "product": "Game 2",
    "ts": 1798804092
@@ -121,30 +124,9 @@
    "name": "Developer",
    "product": "Game 2",
    "ts": 1798791243
-  },
-  {
-   "name": "QA",
-   "product": "Game 2",
-   "ts": 1798734792
   }
  ],
  "runs": {
-  "ed4c7d71:h-ops": {
-   "role": "ops",
-   "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798804616,
-   "since": 1798804616
-  },
-  "ed4c7d71:a-abc02e10c1d6ee6ee": {
-   "role": "designer",
-   "status": "working",
-   "word": "designing",
-   "product": "Game 4",
-   "ts": 1798804659,
-   "since": 1798804659
-  },
   "b28ec232:a-a73601050c7da5e68": {
    "role": "qa",
    "status": "working",

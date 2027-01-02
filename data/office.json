@@ -1,23 +1,21 @@
 {
- "updated": "2027-01-02T11:08:55Z",
+ "updated": "2027-01-02T11:10:12Z",
  "agents": [
   {
    "id": "ops",
    "name": "Ops Manager",
    "role": "Runs the company day",
-   "status": "working",
-   "task": "Planning",
-   "product": "Company",
-   "since": 1798888101
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "dev",
    "name": "Developer",
    "role": "Builds the apps",
-   "status": "working",
-   "task": "Building",
-   "product": "Game 2",
-   "since": 1798888135
+   "status": "idle",
+   "task": "No task",
+   "product": "-"
   },
   {
    "id": "designer",
@@ -31,9 +29,10 @@
    "id": "qa",
    "name": "QA",
    "role": "Tests before merge",
-   "status": "idle",
-   "task": "No task",
-   "product": "-"
+   "status": "working",
+   "task": "Testing",
+   "product": "Game 2",
+   "since": 1798888192
   },
   {
    "id": "gamedesigner",
@@ -102,6 +101,11 @@
  ],
  "recent": [
   {
+   "name": "Developer",
+   "product": "Game 2",
+   "ts": 1798888212
+  },
+  {
    "name": "QA",
    "product": "App 1",
    "ts": 1798871985
@@ -120,29 +124,16 @@
    "name": "QA",
    "product": "Game 4",
    "ts": 1798805254
-  },
-  {
-   "name": "QA",
-   "product": "Game 2",
-   "ts": 1798805177
   }
  ],
  "runs": {
-  "c4b4aa65:h-ops": {
-   "role": "ops",
+  "c4b4aa65:a-a3734971ee26160e3": {
+   "role": "qa",
    "status": "working",
-   "word": "planning",
-   "product": "Company",
-   "ts": 1798888101,
-   "since": 1798888101
-  },
-  "c4b4aa65:a-a9144685b3d89e30e": {
-   "role": "dev",
-   "status": "working",
-   "word": "building",
+   "word": "testing",
    "product": "Game 2",
-   "ts": 1798888135,
-   "since": 1798888135
+   "ts": 1798888192,
+   "since": 1798888192
   }
  }
 }
